@@ -6,7 +6,7 @@ description: Check each Mini Hunter distance sensor from CAL MODE.
 
 # Enemy-detection sensor check
 
-This is the **V2.7** guide. For V2.8, see [Calibrate with Sinyas](sinyas-v2-8.html#sensor-check).
+This is the **V2.7** guide. For V2.8, see [Sensor Check](sensor-check-v2-8.html).
 
 {% include mini-hunter-firmware-note.html %}
 

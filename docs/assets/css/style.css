@@ -273,6 +273,8 @@ pre code { background: transparent; color: inherit; padding: 0; border: 0; }
 }
 .calibration-route-nav a:last-child { background: var(--brand-soft); }
 .calibration-route-nav a:hover { border-color: var(--brand); }
+.calibration-lesson-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.guide-content:has(.calibration-lesson-nav) + .page-sequence { display: none; }
 .calibration-route-nav strong, .calibration-task-list strong { color: var(--brand-strong); }
 .calibration-route-nav span, .calibration-task-list span { color: var(--muted); font-size: 0.9rem; }
 .calibration-kit { margin: 0; }

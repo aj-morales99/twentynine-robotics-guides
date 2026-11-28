@@ -27,10 +27,10 @@ permalink: /mini-hunter/calibration/
         <h3 id="calibration-v28">V2.8 <span>with Sinyas</span></h3>
         <figure>
           <a href="../../assets/images/sinyas/calibration-line.png"><img src="../../assets/images/sinyas/calibration-line.png" width="1170" height="520" alt="Sinyas Line Detection showing live readings and the Line profile menu"></a>
-          <figcaption>On the robot, look for <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-sensor-menu.png">Sensor Check</a> in CAL Mode. On the phone, this is <strong>Line Detection</strong>.</figcaption>
+          <figcaption>Use <a href="sensor-check-v2-8.html">Sensor Check</a> on the robot to set the thresholds. Use <a href="line-tune-v2-8.html">Line Tune</a> with Sinyas to adjust the recovery move.</figcaption>
         </figure>
         <p>Check live readings, tune line recovery and steering, and balance the wheels.</p>
-        <a class="primary-action" href="sinyas-v2-8.html">Open the Sinyas calibration guide</a>
+        <a class="primary-action" href="sinyas-v2-8.html">Open the V2.8 calibration lessons</a>
       </section>
 
       <section class="calibration-path" id="v27-guides" aria-labelledby="calibration-v27">

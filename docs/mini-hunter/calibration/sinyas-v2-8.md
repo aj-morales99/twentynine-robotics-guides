@@ -5,25 +5,29 @@ description: Use the OLED and Sinyas to check Mini Hunter V2.8 sensors, tune lin
 permalink: /mini-hunter/calibration/sinyas-v2-8.html
 ---
 
-# Calibrate Mini Hunter V2.8 with Sinyas
+# Calibrate Mini Hunter V2.8
 
-Use the Mini Hunter’s screen to check the sensors and motors. Connect Sinyas when you want to adjust, test, and save how the robot moves.
+Start with the checks on the robot. Then connect Sinyas to change how it moves. Each lesson shows the screen you should see. If this is your first time, [open CAL Mode](#open-cal-mode-on-the-robot) before starting Lesson 1.
 
-<nav class="calibration-route-nav" aria-label="Calibration paths">
-  <a href="#sensor-check"><strong>Robot only</strong><span>Sensor Check and Motor Check</span></a>
-  <a href="#tune-with-sinyas"><strong>With Sinyas</strong><span>Line recovery, steering, wheel trim, and modes</span></a>
-</nav>
+<div class="calibration-task-list" aria-label="V2.8 calibration lessons">
+  <a id="sensor-check" href="sensor-check-v2-8.html"><strong>1. Sensor Check</strong><span>Set the line sensor thresholds and check distances on the OLED.</span></a>
+  <a id="motor-check" href="motor-check-v2-8.html"><strong>2. Motor Check</strong><span>Use the OLED to test each wheel forward and backward.</span></a>
+  <a id="line-detection" href="line-tune-v2-8.html"><strong>3. Line Tune</strong><span>Use Sinyas to adjust how the robot backs away and turns.</span></a>
+  <a id="enemy-detection-tuning" href="../../sinyas/enemy-tuning.html"><strong>4. Enemy Detection</strong><span>Compare Classic and PID Beta and learn what each control changes.</span></a>
+  <a id="wheel-alignment" href="wheel-alignment-v2-8.html"><strong>5. Wheel Alignment</strong><span>Use half-point trim adjustments to correct drift.</span></a>
+  <a id="opening-moves-and-flag-settings" href="modes-tune-v2-8.html"><strong>6. Modes Tune</strong><span>Open the board tool, test a draft, and check the flag.</span></a>
+</div>
 
 ## What you need
 
 <dl class="calibration-kit">
   <div>
     <dt>For robot checks</dt>
-    <dd>Mini Hunter with V2.8 firmware, a secure stand, black and white arena samples, and a box for checking distance sensors.</dd>
+    <dd>Mini Hunter with V2.8 firmware, a secure stand, black and white arena samples, a box for checking distance sensors, and a small screwdriver for the line sensor adjustments.</dd>
   </div>
   <div>
     <dt>For Sinyas tuning</dt>
-    <dd>An Android phone with <a href="../../sinyas/releases.html#v111">Sinyas V1.1.1</a> and the robot’s Bluetooth module <a href="../../sinyas/mini-hunter.html#3-pair-the-phone-then-connect-in-sinyas">paired in Android settings</a>. Keep a small screwdriver handy if you are adjusting a line sensor threshold.</dd>
+    <dd>An Android phone with <a href="../../sinyas/releases.html#v111">Sinyas V1.1.1</a> and the robot’s Bluetooth module <a href="../../sinyas/mini-hunter.html#3-pair-the-phone-then-connect-in-sinyas">paired in Android settings</a>.</dd>
   </div>
 </dl>
 
@@ -54,48 +58,6 @@ Use the Mini Hunter’s screen to check the sensors and motors. Connect Sinyas w
 
 **Remember:** Hold **SW2** for two seconds to return from a tool to the CAL menu. From the CAL menu, hold **SW1 + SW2** for two seconds to leave calibration.
 
-<h2 id="sensor-check">Robot-only checks</h2>
-
-Use the OLED and board buttons for these two checks.
-
-### Sensor Check
-
-1. Open **Sensor Check**. The OLED starts on **Line Check**. Hold the floor sample under one sensor at normal driving height, then switch to the white sample. Repeat on the other side.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-line.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-line.png" width="576" height="172" alt="V2.8 Line Check OLED with two hash marks on the left and two dots on the right" loading="lazy"></a>
-      <figcaption><strong>Line Check.</strong> The left sensor sees the line (<code>##</code>). The right sensor sees the floor (<code>..</code>).</figcaption>
-    </figure>
-
-2. Tap **SW1** to switch to **Enemy Check (cm)**. Bring a box toward each sensor one at a time. The number for that sensor should fall as the box gets closer.
-
-    <p><strong>Three sensors.</strong> Read the numbers as front left, front center, and front right.</p>
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-3.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-3.png" width="576" height="172" alt="Three-sensor V2.8 Enemy Check OLED with 80, 42, and 28 centimeters across one row" loading="lazy"></a>
-      <figcaption><strong>Three-sensor example.</strong> The front-right reading is 28 cm.</figcaption>
-    </figure>
-
-    <p><strong>Five sensors.</strong> The top number row is the same. The two numbers below it are the outer left and outer right sensors.</p>
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png" width="576" height="172" alt="Five-sensor V2.8 Enemy Check OLED with front readings 80, 42, and 28 on the first row and outer readings 43 and 80 below" loading="lazy"></a>
-      <figcaption><strong>Five-sensor example.</strong> The outer-left reading is 43 cm. Your readings will change with the target.</figcaption>
-    </figure>
-
-3. Hold **SW2** to return to the CAL menu.
-
-### Motor Check
-
-1. Keep both wheels off the ground and open **Motor Check**.
-2. Tap **SW1** to choose a wheel and direction.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/mini-hunter/oled/v28-motor-check.png"><img src="../../assets/images/mini-hunter/oled/v28-motor-check.png" width="576" height="172" alt="Motor Check OLED showing Left motor, Forward, and SW1 choose SW2 test" loading="lazy"></a>
-      <figcaption><strong>On the robot.</strong> This example selects the left motor in the forward direction.</figcaption>
-    </figure>
-
-3. Tap **SW2** to pulse the selected wheel. Check that it turns in the displayed direction. Either button stops the pulse.
-4. Hold **SW2** to return to the CAL menu.
-
 ## Tune with Sinyas
 
 **Open the calibration tool on the robot before tapping Connect in Sinyas.** The open tool lets the board identify itself as a Mini Hunter.
@@ -113,86 +75,6 @@ Use the OLED and board buttons for these two checks.
 </div>
 
 **If Sinyas shows Generic:** Disconnect in Sinyas, open the tool on the robot with **SW2**, then reconnect. Wait for the **Mini Hunter** profile before tuning.
-
-<div class="calibration-task-list">
-  <a href="#line-detection"><strong>Check the white boundary</strong><span>Line Tune on the robot · Line Detection Tuning in Sinyas</span></a>
-  <a href="#enemy-detection-tuning"><strong>Tune steering toward a target</strong><span>PID Tune on the robot · Enemy Detection Tuning in Sinyas</span></a>
-  <a href="#wheel-alignment"><strong>Make the robot drive straight</strong><span>Wheel Alignment on the robot and in Sinyas</span></a>
-  <a href="#opening-moves-and-flag-settings"><strong>Test opening moves or the flag</strong><span>Modes Tune on the robot · Auto modes in Sinyas</span></a>
-</div>
-
-### Line detection
-
-#### Check the sensor thresholds
-
-1. **On the robot**, open **Line Tune** with SW2.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/sinyas/oled/line-menu.png"><img src="../../assets/images/sinyas/oled/line-menu.png" width="576" height="172" alt="OLED reading Line Tune and SW2 to start" loading="lazy"></a>
-      <figcaption><strong>Line Tune.</strong> Tap SW2 to open it, then open Line Detection Tuning on your phone.</figcaption>
-    </figure>
-
-2. **In Sinyas**, open **Line Detection Tuning**. Keep the test stopped and look under **Live readings**. **ADC** is the sensor reading and **Pot** is its threshold.
-
-    <figure class="guide-figure step-figure">
-      <a href="../../assets/images/sinyas/calibration-line.png"><img src="../../assets/images/sinyas/calibration-line.png" width="1170" height="520" alt="Sinyas Line Detection with Live readings and the Line profile dropdown in the footer" loading="lazy"></a>
-      <figcaption><strong>On your phone.</strong> Read ADC and Pot under Live readings. To change recovery settings, pick a Line profile at the bottom. The sensor numbers are examples.</figcaption>
-    </figure>
-
-3. Show one sensor the black floor, then the white line. Look for **No line** on black and **Line detected** on white. If needed, adjust the small screw for that side, then check both surfaces again. Repeat on the other side.
-
-    <figure class="guide-figure step-figure">
-      <a href="../../assets/images/mini-hunter/calibration/mh-cal-line-01-potentiometers.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-line-01-potentiometers.png" alt="FullVision board reference with arrows pointing to both line sensor potentiometers" loading="lazy"></a>
-      <figcaption><strong>Left and right adjustments.</strong> Change one potentiometer at a time and watch the matching sensor in Sinyas.</figcaption>
-    </figure>
-
-#### Choose and test line recovery settings
-
-1. Tap **Load from robot** to see the settings currently in use. Choose **1 kg** or **3 kg** in **Line profile** if you want to start from that weight preset. Sinyas fills all four tabs. Use one of the three **Custom** slots and its pencil button to keep a named copy of your own settings on the phone.
-2. Choose **Left**, **Right**, or **Both** to adjust the corresponding recovery move. **Shared** holds the timings used by all three.
-3. Keep **Forward speed** at **0%** for the first test on the stand. Choose **Start test**, show the white sample to each sensor in turn, and check that the wheels are turning in the expected directions. To test motion on the floor, use a clear test area and raise the forward speed gradually. Leave **Enemy detection** off while you isolate the line response.
-4. Tap **Stop test**, then **Save to robot** to apply the displayed settings. **Load from robot** can confirm the values after a restart.
-
-### Enemy detection tuning
-
-1. **On the robot**, open **PID Tune**. Once opened, the OLED shows **Enemy Tune** for Classic or **PID Tune** for PID.
-2. **In Sinyas**, open **Enemy Detection Tuning** and check that the sensor readings change as you move a target.
-
-    <figure class="guide-figure step-figure">
-      <a href="../../assets/images/sinyas/calibration-enemy.png"><img src="../../assets/images/sinyas/calibration-enemy.png" width="1170" height="520" alt="Sinyas Enemy Detection with Classic and PID choices, sensor readings, and Start tuning" loading="lazy"></a>
-      <figcaption><strong>On your phone.</strong> Choose Classic or PID at the top, then check the sensor readings before starting.</figcaption>
-    </figure>
-
-3. Choose **Classic** for set turn powers or **PID Beta** for a turn that changes as the target moves. Start at **0%** forward power to check turning in place.
-4. Follow the [Classic and PID Beta walkthrough](../../sinyas/enemy-tuning.html) to compare them. Stop the test before tapping **Save to robot**.
-
-### Wheel alignment
-
-1. **On the robot**, open **Wheel Alignment**, just after **Motor Check**. An earlier V2.8 build that includes wheel trim may put it under **Modes Tune**.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-wheel-menu.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-v28-wheel-menu.png" width="576" height="172" alt="Simulated OLED reading Wheel Alignment across two lines" loading="lazy"></a>
-      <figcaption><strong>Wheel Alignment.</strong> Tap SW2 and then open Wheel Alignment in Sinyas.</figcaption>
-    </figure>
-
-2. **In Sinyas**, open **Wheel Alignment** and tap **Load from robot**. On a clear, flat surface, select **Low · 25%** and tap **Start**. Watch which way the robot drifts, then tap **Stop**.
-
-    <figure class="guide-figure step-figure">
-      <a href="../../assets/images/sinyas/calibration-wheel.png"><img src="../../assets/images/sinyas/calibration-wheel.png" width="1170" height="520" alt="Sinyas Wheel Alignment with speed tabs, trim controls, and Start" loading="lazy"></a>
-      <figcaption><strong>On your phone.</strong> Start with Low · 25%. Use − and + to adjust trim between runs, then use Save to robot when it drives straight.</figcaption>
-    </figure>
-
-3. If it drifts left, use **+** to slow the right wheel. If it drifts right, use **−** to slow the left wheel. Each tap changes the value by **0.5 points**. Repeat at **50%** and **80%** when you have enough room.
-4. Tap **Stop**, then **Save to robot**. The saved trim applies during forward driving in RC and Auto. During a wheel test, the board also stops if it detects a line or loses the phone's control signal.
-
-### Opening moves and flag settings
-
-Open **Modes Tune** on the robot and **Auto modes** in Sinyas. The Sinyas guide covers how to [test an opening or base mode](../../sinyas/mini-hunter.html#8-build-and-test-your-first-opening) and [check the flag servo](../../sinyas/mini-hunter.html#9-test-the-flag-without-driving).
-
-<figure class="guide-figure guide-figure--compact step-figure">
-  <a href="../../assets/images/mini-hunter/oled/v28-modes-tune.png"><img src="../../assets/images/mini-hunter/oled/v28-modes-tune.png" width="576" height="172" alt="Modes Tune OLED showing Sinyas Auto modes and Hold to Exit" loading="lazy"></a>
-  <figcaption><strong>On the robot.</strong> Leave Modes Tune open while using the Opening, Base modes, or Flag servo tab in Sinyas.</figcaption>
-</figure>
 
 ## If the app cannot save
 

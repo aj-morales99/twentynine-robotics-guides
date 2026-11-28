@@ -134,64 +134,7 @@ The blue OLED illustrations below are simulations of the **MiniHunterV2.8_Advanc
 
 ## 6 Check the line sensors before changing movement
 
-A line sensor measures the surface underneath it. The **Pot** value comes from the small adjustment screw on the board, called a potentiometer. It sets the number that separates the floor from the line.
-
-1. From **CAL MODE**, tap **SW1** until you see **Line Tune**.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/oled/line-menu.png"><img src="../assets/images/sinyas/oled/line-menu.png" width="576" height="172" alt="Line Tune. SW2 to start." loading="lazy"></a>
-      <figcaption>Line Tune is selected.</figcaption>
-    </figure>
-
-2. Tap **SW2** to open **Line Tune**.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/oled/line-running.png"><img src="../assets/images/sinyas/oled/line-running.png" width="576" height="172" alt="Line Tune. Open Sinyas Setup. Hold SW2 to exit." loading="lazy"></a>
-      <figcaption>Open Sinyas Setup is the wording on the board. The phone screen is called Line Detection Tuning.</figcaption>
-    </figure>
-
-3. Open **Line Detection Tuning** on the phone. Leave the test stopped. Put a piece of the normal arena surface under the left sensor and observe **ADC**, **Pot**, and the status. Then show it the white line.
-
-    <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/calibration-line.png"><img src="../assets/images/sinyas/calibration-line.png" width="1170" height="520" alt="Sinyas Line Detection with Live readings and Line profile in the footer" loading="lazy"></a>
-      <figcaption><strong>On your phone.</strong> Check Live readings before starting a test. The Line profile dropdown loads the 1 kg, 3 kg, or custom recovery settings. The readings shown are examples.</figcaption>
-    </figure>
-
-4. With your teacher, adjust the left pot so the floor reads **No line** and the white boundary reads **Line detected**. On this firmware, a sensor number lower than the pot number counts as a hit. Repeat on the right.
-5. Test one side at a time, then both, to check the app reacts to the correct sensor.
-
-**Optional OLED check.** Open **Sensor Check** in CAL to see which side detects the line. A pair of dots means no line. A pair of hash marks means a line.
-
-<figure class="guide-figure guide-figure--compact step-figure">
-  <a href="../assets/images/mini-hunter/calibration/mh-cal-v28-check-line.png"><img src="../assets/images/mini-hunter/calibration/mh-cal-v28-check-line.png" width="576" height="172" alt="V2.8 Line Check OLED with two hash marks on the left and two dots on the right" loading="lazy"></a>
-  <figcaption><strong>On the robot.</strong> The left sensor sees the line and the right sensor sees the floor. Tap SW1 to see distance readings. The <a href="../mini-hunter/calibration/sinyas-v2-8.html#sensor-check">Sensor Check walkthrough</a> shows the three- and five-sensor displays.</figcaption>
-</figure>
-
-### Adjust the robot’s response to the line
-
-1. Pick **1 kg** or **3 kg** from the **Line profile** dropdown at the bottom. The profile loads recovery settings across all four tabs. To store your own settings on the phone, pick one of the three **Custom** slots, edit the settings, then use the pencil beside the dropdown to name and save the slot.
-2. Open **Left**, **Right**, or **Both**. Pick the tab for the sensor condition you want to tune.
-3. Change one field at a time. **Reverse power** controls how hard it backs away. **Minimum reverse** controls the minimum backing time. **Turn power** and **Turn time** control the turn that follows. **1000 ms** is one second.
-4. Leave **Shared** alone on your first run. Those settings affect all three recovery tabs, including how quickly reverse power rises and how long the robot waits for the line to clear.
-5. Start on the stand with **Forward speed** at **0%** and trigger each sensor with a sample of the line. When supervised on the test surface, increase forward speed gradually. Use **Stop test** before picking up the robot or saving.
-6. Choose **Save to robot** to write the displayed settings to the board. **Load from robot** reads the board's saved values.
-
-**Check:** A left hit and a right hit should produce different escape turns. Each sensor should still report floor and line correctly. Keep **Enemy detection** off to check line recovery by itself.
-
-### Look up the Shared settings
-
-Change these after you have checked Left, Right, and Both. They apply to all three recovery cases.
-
-| Field | What it changes |
-| --- | --- |
-| **Initial reverse (%)** | How much reverse power the robot uses when the ramp begins. |
-| **Reverse ramp (ms)** | How long it takes to build up to the reverse power for that case. |
-| **Neutral pause (ms)** | A short pause at zero motor output before reversing and again before turning. |
-| **Line clear time (ms)** | How long both sensors must stay clear before the robot can finish backing up. |
-| **Reverse limit (ms)** | The longest the robot may reverse before it stops the test. Make it at least as long as the clear time and each minimum reverse time. |
-| **Settle time (ms)** | How long the robot waits after the recovery turn before continuing. |
-
-If the app reports the recovery limit, stop and check the placement and sensor readings. A larger time value will not fix a sensor that still sees the line after the robot has moved away.
+Start at [Sensor Check](../mini-hunter/calibration/sensor-check-v2-8.html#check-the-white-line). Set the thresholds from the robot’s OLED. Once both sensors read black and white correctly, open [Line Tune](../mini-hunter/calibration/line-tune-v2-8.html) to adjust backing power, turn timing, and recovery. That lesson shows the OLED and Sinyas screens beside the steps.
 
 ## 7 Practice turning toward a target
 
@@ -275,18 +218,7 @@ If the app only offers **Save preset**, check [Sinyas releases](releases.html) f
 
 ## Wheel alignment
 
-Use Wheel Alignment if the robot pulls to one side when you tell it to drive straight. The robot can remember a different correction for each test speed.
-
-1. On the board, open **CAL → Wheel Alignment**, just after **Motor Check**. Earlier compatible V2.8 builds may use **Modes Tune**. On the phone, open **Wheel Alignment** and tap **Load from robot**.
-
-    <figure class="guide-figure step-figure">
-      <a href="../assets/images/sinyas/calibration-wheel.png"><img src="../assets/images/sinyas/calibration-wheel.png" width="1170" height="520" alt="Sinyas Wheel Alignment with 25, 50 and 80 percent speed tabs, trim input, and Start" loading="lazy"></a>
-      <figcaption><strong>On your phone.</strong> Pick a speed at the top, then use Start and Stop to check the run. The trim changes by 0.5 points per tap.</figcaption>
-    </figure>
-2. Put the robot on a clear, flat test surface with room to stop. Pick **Low · 25%**, then tap **Start**. Watch which way the robot drifts and tap **Stop**.
-3. If the robot drifts left, use **+** to slow the right wheel. If it drifts right, use **−** to slow the left wheel. Each tap changes the trim by 0.5 percentage points. You can also type a value such as `+1.5` or `-1.5`. Use `0.0` for equal power.
-4. Repeat until it drives straight. Then test **Medium · 50%** and **High · 80%** if you have room to run at those speeds.
-5. Tap **Stop**, then **Save to robot**. The saved trim applies to forward driving in RC and Auto. The robot also stops the test if it sees a line or loses commands from the phone.
+Use the [Wheel Alignment lesson](../mini-hunter/calibration/wheel-alignment-v2-8.html) to correct drift. It shows the OLED, the Sinyas controls, and which sign to use when the robot pulls left or right.
 
 ## Keep the robot ready for the next student
 

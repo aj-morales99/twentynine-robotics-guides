@@ -6,7 +6,7 @@ description: Adjust both Mini Hunter line sensors using the board potentiometers
 
 # Line-sensor calibration
 
-This is the **V2.7** guide. For V2.8, see [Calibrate with Sinyas](sinyas-v2-8.html#line-detection).
+This is the **V2.7** guide. For V2.8, see [Sensor Check](sensor-check-v2-8.html).
 
 {% include mini-hunter-firmware-note.html %}
 
