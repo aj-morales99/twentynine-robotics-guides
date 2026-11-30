@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 170" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+  <title id="title">Mini Hunter chassis power switch key</title>
+  <desc id="desc">Close-up of the yellow loop key seated in its chassis holder. Mounting position varies by build.</desc>
+  <style>
+    svg { --panel:#f8f7f7; --ink:#272223; --accent:#a94d54; --edge:#7a7072; --accent-ink:#a13e49; --accent-bg:#f3e4e6; }
+    @media (prefers-color-scheme: dark) {
+      svg { --panel:#18181a; --ink:#f4f0ed; --accent:#ee9a9a; --edge:#a79799; --accent-ink:#ffb3b5; --accent-bg:#351f22; }
+    }
+    
+  </style>
+  <rect width="470" height="170" fill="var(--panel)"/>
+  <!-- Close-up adapted from the photographed V1.5 chassis example in the calibration board map. -->
+  <g transform="translate(175 30) scale(1.48) translate(-650 -106)">
+    <rect x="650" y="106" width="46" height="73" rx="8" fill="#222223" stroke="#7c7777" stroke-width="1.5"/>
+    <rect x="659" y="115" width="28" height="55" rx="5" fill="#e7b355" stroke="#f0d487" stroke-width="1.5"/>
+    <circle cx="673" cy="131" r="8" fill="#171719"/>
+    <circle cx="673" cy="155" r="8" fill="#171719"/>
+  </g>
+  <path d="M229 83h72" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <circle cx="229" cy="83" r="4" fill="var(--accent)"/>
+  <text x="313" y="89" fill="var(--ink)" font-size="23" font-weight="750">Loop key</text>
+</svg>

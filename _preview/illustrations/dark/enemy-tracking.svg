@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+<title id="title">Classic and PID steering</title><desc id="desc">Both see a target to their right. Classic uses set turn power. PID changes turn power as the target moves.</desc>
+<defs>
+  <g id="mini-hunter"><rect x="-90" y="-105" width="180" height="160" fill="#151a20" stroke="#8b9bab" stroke-width="4"/>
+      <rect x="-90" y="-125" width="180" height="26" fill="#59616e" stroke="#a7afbc" stroke-width="2"/>
+      <path d="M-82-123H82" stroke="#c8d4dc" stroke-width="3"/>
+      <rect x="-90" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"/>
+      <rect x="60" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"/>
+      <path d="M-84-17V17M65-17V17" stroke="#ff8173" stroke-width="3"/>
+      <path d="M-58-91H58L63-52H-63Z" fill="#242c35"/>
+      <path d="M-44 32H44M-51 40H51" stroke="#303a46" stroke-width="3"/>
+      <text x="0" y="-28" text-anchor="middle" font-size="16" font-family="system-ui" font-weight="800" fill="#f3f5f9">MINI HUNTER</text>
+      <path d="M0-18-7-7H7Z" fill="#a5adb9"/>
+      <rect x="-91.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="-58" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="-10" y="-107.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="38" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="82.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/>
+      <circle fill="#69b0cc" stroke="#1a2832" stroke-width="2" class="line-dot" cx="-67" cy="-106" r="8"/><circle fill="#69b0cc" stroke="#1a2832" stroke-width="2" class="line-dot" cx="67" cy="-106" r="8"/></g>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#e78c8f" stroke-width="1.8"/></marker>
+</defs>
+<rect width="720" height="260" rx="10" fill="#18181a"/>
+<g fill="#f5f2f2" font-family="Roboto, Arial, sans-serif"><text x="180" y="42" font-weight="700" font-size="24" text-anchor="middle">Classic</text><text x="540" y="42" font-weight="700" font-size="24" text-anchor="middle">PID Beta</text><path d="M360 20V247" stroke="#494246"/><use href="#mini-hunter" transform="translate(180 183) rotate(0) scale(0.46)"/><use href="#mini-hunter" transform="translate(540 183) rotate(0) scale(0.46)"/><circle cx="246" cy="77" r="12" fill="#e78c8f"/><circle cx="606" cy="77" r="12" fill="#e78c8f"/><path d="M179 111Q222 91 244 109" fill="none" stroke="#e78c8f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M539 111Q573 97 590 105" fill="none" stroke="#e78c8f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/><text x="180" y="235" font-weight="700" font-size="18" text-anchor="middle">Set turn power</text><text x="540" y="235" font-weight="700" font-size="18" text-anchor="middle">Turn power varies</text></g>
+</svg>

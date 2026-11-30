@@ -1,0 +1,73 @@
+.first-use-board .cal-board-frame { grid-area: board; }
+.first-use-board .cal-board-art { height: auto; }
+.first-use-board figcaption,
+.first-use-board [data-cal-caption] { display: contents; }
+.first-use-board [data-cal-title] { grid-area: title; }
+.first-use-board [data-cal-detail] { grid-area: detail; }
+.first-use-board .cal-board-controls { grid-area: controls; }
+
+.first-use-board {
+  grid-template-areas:
+    "title"
+    "detail"
+    "board"
+    "oled"
+    "controls";
+}
+
+.first-use-board [data-cal-caption] strong { margin: 0; }
+.first-use-board [data-cal-detail] { min-block-size: 5lh; }
+.first-use-board .cal-board-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.first-use-board .cal-board-controls[hidden] { display: none; }
+.first-use-board .cal-board-controls button {
+  padding-inline: .4rem;
+  font-size: .875rem;
+}
+
+.first-use-mark-mode { top: 50.231%; }
+.first-use-board[data-switches~="mode"] .first-use-mark-mode { display: block; }
+
+.first-use-oled-closeup {
+  grid-area: oled;
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  overflow: hidden;
+  aspect-ratio: 576 / 172;
+  border-radius: .4rem;
+  background: #0b111c;
+}
+
+.first-use-oled-closeup img { display: block; width: 100%; }
+.first-use-oled-closeup img[hidden] { display: none; }
+
+.first-use-board.is-clip-playing {
+  grid-template-areas: "title" "detail" "clip" "controls";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+.first-use-board.is-clip-playing [data-cal-detail] { min-block-size: 0; }
+.first-use-board [data-clip-media] { grid-area: clip; }
+
+@media (min-width: 45rem) {
+  .first-use-board {
+    grid-template-areas:
+      "title title"
+      "board detail"
+      "board oled"
+      "board controls";
+    grid-template-rows: auto minmax(5lh, auto) auto 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 45rem) and (max-height: 30rem) {
+  .first-use-board {
+    gap: .65rem 1rem;
+    grid-template-rows: auto minmax(3lh, auto) auto 1fr;
+  }
+  .first-use-board .cal-board-frame { max-width: 20rem; }
+  .first-use-board [data-cal-detail] { min-block-size: 3lh; }
+}

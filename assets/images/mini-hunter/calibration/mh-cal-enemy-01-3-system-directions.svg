@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Three-system enemy sensor directions</title>
+  <desc id="desc">A top-down Mini Hunter with arrows pointing front-left, front, and front-right.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#38d7f2"/></marker></defs>
+  <rect width="960" height="500" rx="24" fill="#101827"/>
+  <text x="48" y="58" fill="#f8fafc" font-family="Roboto,Arial,sans-serif" font-size="30" font-weight="700">3-system sensor directions</text>
+  <style>.line-dot{fill:#54b5ee;stroke:#0d1924;stroke-width:2}.detected{fill:#ffca78;stroke:#824600}</style><g transform="translate(480,372) scale(1.15)">
+      <rect x="-90" y="-105" width="180" height="160" fill="#151a20" stroke="#8b9bab" stroke-width="4"></rect>
+      <rect x="-90" y="-125" width="180" height="26" fill="#59616e" stroke="#a7afbc" stroke-width="2"></rect>
+      <path d="M-82-123H82" stroke="#c8d4dc" stroke-width="3"></path>
+      <rect x="-90" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"></rect>
+      <rect x="60" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"></rect>
+      <path d="M-84-17V17M65-17V17" stroke="#ff8173" stroke-width="3"></path>
+      <path d="M-58-91H58L63-52H-63Z" fill="#242c35"></path>
+      <path d="M-44 32H44M-51 40H51" stroke="#303a46" stroke-width="3"></path>
+      <text x="0" y="-28" text-anchor="middle" font-size="16" font-family="system-ui" font-weight="800" fill="#f3f5f9">MINI HUNTER</text>
+      <path d="M0-18-7-7H7Z" fill="#a5adb9"></path>
+      <rect x="-91.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"></rect><rect x="-58" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"></rect><rect x="-10" y="-107.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"></rect><rect x="38" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"></rect><rect x="82.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"></rect>
+      <circle class="line-dot" cx="-67" cy="-106" r="8"></circle><circle class="line-dot" cx="67" cy="-106" r="8"></circle></g>
+  <g fill="none" stroke="#38d7f2" stroke-width="8" marker-end="url(#arrow)">
+    <path d="M400 255 Q315 190 250 115"/>
+    <path d="M480 245 V95"/>
+    <path d="M560 255 Q645 190 710 115"/>
+  </g>
+  <g fill="#f8fafc" font-family="Roboto,Arial,sans-serif" font-size="23" font-weight="700">
+    <text x="155" y="105">FRONT LEFT</text>
+    <text x="480" y="82" text-anchor="middle">FRONT</text>
+    <text x="805" y="105" text-anchor="end">FRONT RIGHT</text>
+  </g>
+  <text x="480" y="465" text-anchor="middle" fill="#93a4bb" font-family="Roboto,Arial,sans-serif" font-size="20">Follow the arrows to find the sensors on your robot.</text>
+</svg>

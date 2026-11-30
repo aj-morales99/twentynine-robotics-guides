@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+<title id="title">Compare wheel paths</title><desc id="desc">Left drift, straight running and right drift at one test speed.</desc>
+<defs>
+  <g id="mini-hunter"><rect x="-90" y="-105" width="180" height="160" fill="#151a20" stroke="#8b9bab" stroke-width="4"/>
+      <rect x="-90" y="-125" width="180" height="26" fill="#59616e" stroke="#a7afbc" stroke-width="2"/>
+      <path d="M-82-123H82" stroke="#c8d4dc" stroke-width="3"/>
+      <rect x="-90" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"/>
+      <rect x="60" y="-24" width="30" height="48" rx="6" fill="#e54741" stroke="#741f26" stroke-width="3"/>
+      <path d="M-84-17V17M65-17V17" stroke="#ff8173" stroke-width="3"/>
+      <path d="M-58-91H58L63-52H-63Z" fill="#242c35"/>
+      <path d="M-44 32H44M-51 40H51" stroke="#303a46" stroke-width="3"/>
+      <text x="0" y="-28" text-anchor="middle" font-size="16" font-family="system-ui" font-weight="800" fill="#f3f5f9">MINI HUNTER</text>
+      <path d="M0-18-7-7H7Z" fill="#a5adb9"/>
+      <rect x="-91.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="-58" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="-10" y="-107.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="38" y="-104.5" width="20" height="11" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/><rect x="82.5" y="-60" width="9" height="18" rx="3" fill="#477488" stroke="#89b9ca" stroke-width="2"/>
+      <circle fill="#69b0cc" stroke="#1a2832" stroke-width="2" class="line-dot" cx="-67" cy="-106" r="8"/><circle fill="#69b0cc" stroke="#1a2832" stroke-width="2" class="line-dot" cx="67" cy="-106" r="8"/></g>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#a74b53" stroke-width="1.8"/></marker>
+</defs>
+<rect width="720" height="260" rx="10" fill="#f8f7f7"/>
+<g fill="#272223" font-family="Roboto, Arial, sans-serif"><rect x="12" y="12" width="220" height="236" rx="8" fill="#ffffff" stroke="#ded7d8"/><rect x="244" y="12" width="220" height="236" rx="8" fill="#ffffff" stroke="#ded7d8"/><rect x="476" y="12" width="220" height="236" rx="8" fill="#ffffff" stroke="#ded7d8"/><text x="122" y="43" font-weight="700" font-size="20" text-anchor="middle">Drifts left</text><text x="354" y="43" font-weight="700" font-size="20" text-anchor="middle">Runs straight</text><text x="586" y="43" font-weight="700" font-size="20" text-anchor="middle">Drifts right</text><use href="#mini-hunter" transform="translate(122 206) rotate(0) scale(0.36)"/><use href="#mini-hunter" transform="translate(354 206) rotate(0) scale(0.36)"/><use href="#mini-hunter" transform="translate(586 206) rotate(0) scale(0.36)"/><path d="M122 155Q118 100 61 75" fill="none" stroke="#a74b53" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M354 155V75" fill="none" stroke="#a74b53" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M586 155Q590 100 647 75" fill="none" stroke="#a74b53" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+</svg>

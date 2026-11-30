@@ -1,0 +1,28 @@
+.cal-clip-media { grid-column: 1 / -1; min-width: 0; }
+.cal-clip-media [data-clip-image] {
+  display: block; width: 100%; max-width: 100%; height: auto; border-radius: .45rem;
+}
+.cal-clip-number {
+  display: block; margin-bottom: .45rem; color: var(--ink);
+  font-size: .875rem; font-weight: 700; text-align: left;
+}
+[data-cal-clip] [data-clip-media][hidden],
+[data-cal-clip] [data-cal-replay][hidden],
+[data-cal-clip].is-clip-playing [data-clip-still] { display: none; }
+.calibration-clip-actions { margin-top: .65rem; }
+.calibration-clip-actions button {
+  min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--line);
+  border-radius: .4rem; background: var(--surface-raised); color: var(--ink);
+  font: inherit; cursor: pointer;
+}
+.calibration-clip-actions button:focus-visible { outline: 2px solid var(--guide-focus); outline-offset: 2px; }
+[data-clip-series="drift"].is-clip-playing { grid-template-columns: minmax(0, 1fr); }
+
+
+[data-cal-clip] [data-cal-play] { min-inline-size: 10rem; }
+@media (max-width: 24rem) {
+  [data-cal-clip] .cal-board-controls { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+}
+
+.cal-app-detail-link { display: inline-block; margin: .7rem 0 0; }
+.cal-app-detail-link[hidden], [data-clip-stop][hidden] { display: none; }

@@ -1,0 +1,28 @@
+:root[data-theme] {
+  --bg: var(--guide-page);
+  --panel: var(--guide-surface);
+  --ink: var(--guide-ink);
+  --muted: var(--guide-muted);
+  --line: var(--guide-line);
+  --blue: var(--guide-link);
+  --green: var(--guide-red);
+  --amber: var(--guide-focus);
+}
+:root[data-theme="light"] { color-scheme: light; }
+body { font-family: Roboto, Arial, sans-serif; }
+.header { flex-wrap: wrap; }
+header, .flow li, .readings div, .comparison-card { background: var(--guide-surface); }
+.flow h3::before { background: var(--guide-accent-bg); }
+.controls :is(input, select, button), .arena-panel .buttons button, .replay-controls :is(button, select), .preview-theme-toggle {
+  background: var(--guide-raised);
+  color: var(--guide-ink);
+  border: 1px solid var(--guide-line);
+}
+.preview-theme-toggle { min-height: 44px; padding: .35rem .65rem; border-radius: .4rem; font: inherit; cursor: pointer; }
+.preview-theme-toggle:hover { background: var(--guide-accent-bg); }
+.controls button.primary, .arena-panel .buttons .primary, .replay-controls button:first-child {
+  background: var(--guide-red);
+  color: var(--guide-button-ink);
+  border-color: var(--guide-red);
+}
+.controls input[type="checkbox"] { accent-color: var(--guide-red); }

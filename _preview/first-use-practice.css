@@ -1,0 +1,63 @@
+.first-use-practice [data-first-use-step] {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.first-use-practice.cal-first-use-scene {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.first-use-practice.cal-first-use-scene .cal-robot-panel {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.first-use-practice.cal-first-use-scene .cal-robot-scene {
+  aspect-ratio: 470 / 330;
+}
+
+.first-use-practice .cal-robot-panel {
+  container-type: inline-size;
+}
+
+.first-use-practice [data-scene-title] {
+  min-height: 1.6em;
+}
+
+.first-use-practice[data-switches~="mode"] .cal-first-use-mode {
+  display: block;
+  top: 50.23%;
+}
+
+.first-use-practice .first-use-wheel-arrow,
+.first-use-practice .first-use-wheel-spin {
+  fill: none;
+  stroke: #ffd1ce;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.first-use-practice .first-use-wheel-spin {
+  animation: first-use-wheel-motion .28s linear 6;
+}
+
+@keyframes first-use-wheel-motion {
+  to { transform: translateY(calc(-14px * var(--wheel-direction))); }
+}
+
+.first-use-practice .first-use-wheel-stopped {
+  fill: #bbe3be;
+  animation: first-use-wheel-stop 1ms 1.68s backwards;
+}
+
+@keyframes first-use-wheel-stop {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-use-practice :is(.first-use-wheel-spin, .first-use-wheel-stopped) { animation: none; }
+}

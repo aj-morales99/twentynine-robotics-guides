@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemy Detection and Auto Modes · Mini Hunter V2.8</title>
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/tracking.css">
+<script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/line-recovery.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/tracking.js" defer></script>
+<link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
+<script src="/twentynine-robotics-guides/_preview/guide-theme.js"></script>
+</head>
+<body>
+<header><div class="page header"><strong>Twentynine Robotics</strong><a href="/twentynine-robotics-guides/Line%20Tune%20-%20arena%20simulator.html">← Line Tune simulator</a><button type="button" class="preview-theme-toggle">Light mode</button></div></header>
+<main class="page">
+  <p class="eyebrow">Mini Hunter V2.8 · Interactive guide preview</p>
+  <h1>Try enemy detection</h1>
+  <p class="lead">Move a target through the five sensor fields, tune the response, then try the same settings from different starting positions.</p>
+  <nav class="jump" aria-label="On this page"><a href="#compare">Compare Classic and PID</a><a href="#lab">Open the arena</a><a href="#sinyas">Find the settings in Sinyas ↓</a><a href="/twentynine-robotics-guides/sinyas/enemy-tuning.html">Student guide</a><a href="/twentynine-robotics-guides/Wheel%20Alignment%20-%20arena%20simulator.html">Wheel Alignment →</a></nav>
+  <section id="compare" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Compare Classic and PID</h2>
+    <p>In Battle, both runs start with the same positions, opponent, and base mode. Only Mini Hunter’s tracking method changes. Choose Scripted target to isolate the steering response.</p>
+    <div class="replay-controls" id="compare-options"><label>Scenario<select id="compare-kind"><option value="battle">Battle · both robots in Auto</option><option value="scripted">Scripted target · steering only</option></select></label><label class="compare-battle">Starting placement<select id="compare-position"></select></label><label class="compare-battle">Mini Hunter base mode<select id="compare-our-mode"></select></label><label class="compare-battle">Opponent base mode<select id="compare-their-mode"></select></label><label class="compare-scripted" hidden>Forward power<select id="compare-forward"><option value="0">0% · turn in place</option><option value="35" selected>35% · approach</option></select></label></div>
+    <div class="replay-controls"><button id="compare-play" type="button">Play comparison</button><button id="compare-reset" type="button">Restart</button><label>Replay time<input id="compare-time" type="range" min="0" max="100" step="1" value="0"></label><output id="compare-clock">0.0 s</output></div>
+    <p id="compare-config" class="help"></p>
+    <p class="help"><a id="edit-line" href="#line-quick">Edit the line recovery used in both runs ↓</a></p>
+    <div class="comparison-grid" id="comparison-grid"></div>
+    <p class="help">Classic uses a fixed pivot when only a side sees the target. PID can change the two wheel commands while approaching. The size of the difference depends on which sensors have a reading and on the gains. The chart shows signed steering command, with right above zero and left below.</p>
+  </section>
+  <section id="lab" aria-labelledby="lab-title">
+    <h2 id="lab-title">Tracking arena</h2>
+    <div class="sim-layout">
+      <div class="arena-panel">
+        <div class="arena-heading"><span>48-inch arena · 2-inch white line</span><strong id="phase">Ready</strong></div>
+        <div class="buttons primary-controls"><button id="run" class="primary">Run</button><button id="reset">Reset</button></div>
+        <svg id="ring" viewBox="-665 -665 1330 1330" tabindex="0" role="group" aria-labelledby="ring-title ring-desc">
+          <title id="ring-title">Mini Hunter and movable target</title><desc id="ring-desc">Five distance sensor rays show where Mini Hunter looks. Green rays mean the target is detected. In controller mode, focus this arena and use the arrow keys.</desc>
+          <g id="circle-arena"><circle r="609.6" fill="#f8fafc"/><circle r="558.8" fill="#10141c"/></g>
+          <g id="square-arena" visibility="hidden"><rect x="-609.6" y="-609.6" width="1219.2" height="1219.2" fill="#f8fafc"/><rect x="-558.8" y="-558.8" width="1117.6" height="1117.6" fill="#10141c"/></g>
+          <path d="M-22 0H22 M0-22V22" stroke="#627389" stroke-width="3"/>
+          <g id="beams" aria-hidden="true"></g><g id="robot" aria-hidden="true"></g>
+          <g id="opponent" aria-hidden="true"></g>
+        </svg>
+        <div class="legend"><span class="line-key range">10–80 cm sensor field</span><span class="line-key current">Tracking the target</span><span class="line-key measured">Reading outside scan limit</span><span class="line-key sensor">White line</span></div>
+        <p id="instructions" class="help"></p>
+        <div id="pad" class="drive-pad" aria-label="Move the target" hidden><button data-key="ArrowUp" aria-label="Drive forward">↑</button><button data-key="ArrowLeft" aria-label="Turn left">←</button><button data-key="ArrowDown" aria-label="Reverse">↓</button><button data-key="ArrowRight" aria-label="Turn right">→</button></div>
+        <dl class="sensors" id="readings" aria-label="Five distance readings"></dl>
+        <dl class="readings">
+          <div><dt>Steering error</dt><dd id="error">—</dd></div><div><dt>Left / right motor command</dt><dd id="command">0% / 0%</dd></div>
+          <div id="rival-reading" hidden><dt>Opponent action</dt><dd id="rival-action">—</dd></div><div id="center-reading" hidden><dt>Center distance used in Auto</dt><dd id="auto-center">—</dd></div>
+          <div><dt>Since target first detected</dt><dd id="time">—</dd></div><div><dt>First response command</dt><dd id="response">—</dd></div>
+          <div><dt>Chassis turning</dt><dd id="yaw">0°/s</dd></div><div><dt>Front line sensors</dt><dd id="line-pair">Black / Black</dd></div>
+        </dl>
+      </div>
+      <form id="options" class="controls" aria-label="Tracking settings">
+        <label>Practice type<select id="mode"><option value="manual">Manual · drag the target</option><option value="controller">Controller · arrow keys</option><option value="battle">Battle · both robots in Auto</option></select></label>
+        <div class="row settings-row"><label>Arena<select id="shape"><option value="circle">Circular</option><option value="square">Square</option></select></label><label>Mini Hunter tracking<select id="method"><option value="classic">Classic</option><option value="pid">PID Beta</option></select></label></div>
+        <label class="settings-row">Starting position<select id="position"><option value="normal">Offset face-to-face</option><option value="face">Head-to-head</option><option value="both-line">Both front sensors on white</option><option value="left-line">Left front sensor on white</option><option value="right-line">Right front sensor on white</option><option value="backward">Back toward the boundary · sensors on black</option><option value="side">Side by side</option><option value="back">Back to back</option></select></label>
+        <label id="start-delay-setting" hidden>Starting delay (s)<select id="start-delay"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+        <label id="practice-playback-setting" hidden>Playback speed<select id="practice-playback"><option value="0.25">¼× slow motion</option><option value="0.5">½× slow motion</option><option value="1" selected>1× modeled time</option></select></label>
+        <div class="row settings-row" id="battle-settings" hidden><label id="our-mode-setting">Mini Hunter base mode<select id="our-mode"></select></label><label data-auto-opponent>Opponent base mode<select id="their-mode"></select></label><label>Mini Hunter search power (%)<input id="our-search" type="number" min="0" max="100" value="20" required></label><label data-auto-opponent>Opponent search power (%)<input id="their-search" type="number" min="0" max="100" value="35" required></label><label data-auto-opponent>Opponent tracking<select id="their-method"><option value="classic">Classic</option><option value="pid">PID Beta</option></select></label></div>
+        <fieldset><legend>Tracking values</legend>
+          <div class="row"><label>Scan distance (cm)<input id="scan" type="number" min="15" max="80" value="50" required></label><label>Attack distance (cm)<input id="attack-distance" type="number" min="10" max="79" value="25" required></label></div>
+          <div id="classic-fields" class="row settings-row"><label>Test turn power (%)<input id="classic-power" type="number" min="0" max="100" value="50" required></label><label>Turn delay (ms)<input id="delay" type="number" min="0" max="1000" value="0" required></label></div>
+          <div id="classic-auto" class="row settings-row" hidden><label>Front-side pivot (%)<input id="front-power" type="number" min="0" max="100" value="40" required></label><label>Outer-side pivot (%)<input id="outer-power" type="number" min="0" max="100" value="60" required></label></div>
+          <div id="pid-fields" class="row settings-row" hidden><label>Kp<input id="kp" type="number" min="0" max="2" step="0.001" value="0.600" required></label><label>Kd<input id="kd" type="number" min="0" max="0.1" step="0.001" value="0.010" required></label><label>Turn limit (%)<input id="turn-limit" type="number" min="0" max="100" value="50" required></label></div>
+          <div class="row settings-row"><label id="forward-field">Tuning forward power (%)<input id="forward" type="number" min="0" max="100" value="0" required></label><label id="scan-field" hidden>Scan power (%)<input id="scan-power" type="number" min="0" max="100" value="40" required></label><label id="attack-field" hidden>Attack power (%)<input id="attack-power" type="number" min="0" max="100" value="100" required></label></div>
+          <p id="field-help" class="help"></p>
+        </fieldset>
+        <details id="line-quick"><summary>Quick Line Tune settings</summary>
+          <p>These recovery values apply to Mini Hunter in the arena and both comparison runs. The Auto opponent uses the stock 1 kg settings.</p>
+          <div class="row"><label>Line preset<select id="quick-preset"><option value="one">1 kg</option><option value="three">3 kg</option></select></label><label>Line settings group<select id="quick-group"><option value="left">Left sensor</option><option value="right">Right sensor</option><option value="both">Both sensors</option><option value="shared">Shared</option></select></label></div>
+          <div class="row settings-row" id="quick-fields"></div>
+          <p id="quick-status" role="status"></p>
+          <a href="/twentynine-robotics-guides/Line%20Tune%20-%20arena%20simulator.html">Open the dedicated Line Tune guide ↗</a>
+        </details>
+        <details><summary>Sensor and motion model</summary>
+          <div class="row"><label>Sensor field of view (°)<input id="fov" type="number" min="4" max="60" value="24" required></label><label>Sensor update time (ms)<input id="sample" type="number" min="10" max="120" step="5" value="40" required></label></div>
+          <p>The sensor field stays at 10–80 cm. Scan distance decides which valid readings steer the robot. Field of view and update time are adjustable examples. Keep the same seed to replay a comparison, or change it to see a different run.</p>
+          <p>180 × 180 mm square chassis with a straight front blade and red 30 mm wide rear silicone tires. These values apply to both robots.</p>
+          <div class="row" id="motion-controls"></div>
+          <p>Hardness is a setup label. The independent friction values limit acceleration and braking. Substitute measured grip for the illustrative defaults.</p>
+        </details>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+    <p class="help">The preview estimates behavior using sampled distance fields, motor response, traction, and square-body contact. A target closer than 10 cm is marked too close. In Battle, Auto uses 10 cm for that hit to approximate the firmware’s minimum reported distance. The displayed response is a simulated motor-command delay.</p>
+  </section>
+  <section id="sinyas" aria-labelledby="sinyas-title">
+    <h2 id="sinyas-title">Find these settings in Sinyas</h2>
+    <ol class="flow">
+      <li><h3>Open PID Tune on the robot</h3><p>Select <strong>CAL → PID Tune</strong> and tap SW2 before connecting in Sinyas. The open screen may say Enemy Tune when Classic is saved.</p><figure><img src="/twentynine-robotics-guides/_preview/illustrations/oled/v28-pid-tune-open.svg" alt="Mini Hunter OLED showing PID Tune and Hold to Exit"></figure></li>
+      <li><h3>Open Enemy Detection Tuning</h3><p>Connect in Bluetooth and wait for Mini Hunter. Open the menu and tap <strong>Enemy Detection Tuning</strong>.</p><figure><img src="/twentynine-robotics-guides/arena-preview/enemy-drawer.png" alt="Sinyas drawer with Enemy Detection Tuning highlighted"></figure></li>
+      <li><h3>Choose a tracking method</h3><p>Start with zero forward power and compare Classic and PID. Try one change at a time.</p><figure><img src="/twentynine-robotics-guides/arena-preview/enemy-tabs.png" alt="Sinyas Classic and PID tab selector, Kp, Kd and Turn limit"></figure></li>
+      <li><h3>Test, stop, and save your tuning</h3><p>With the wheels raised and forward power at 0%, tap <strong>Start tuning</strong>. Move a target from one side to the center and watch the sensor readings. Tap <strong>Stop tuning</strong>, then <strong>Save to robot</strong> when available.</p><figure><img src="/twentynine-robotics-guides/arena-preview/enemy-test-save.png" alt="Close-ups of Save to robot and Start tuning on the Sinyas Enemy Detection screen"></figure></li>
+    </ol>
+    <a href="https://aj-morales99.github.io/twentynine-robotics-guides/sinyas/enemy-tuning.html">Read the published Enemy Detection guide ↗</a>
+  </section>
+</main>
+</body>
+</html>

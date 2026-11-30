@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheel Alignment · Mini Hunter V2.8</title>
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script><script src="/twentynine-robotics-guides/arena-preview/wheel-alignment.js" defer></script>
+<link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
+<script src="/twentynine-robotics-guides/_preview/guide-theme.js"></script>
+</head>
+<body><header><div class="page header"><strong>Twentynine Robotics</strong><a href="/twentynine-robotics-guides/Enemy%20Detection%20-%20arena%20simulator.html">← Enemy Detection</a><button type="button" class="preview-theme-toggle">Light mode</button></div></header>
+<main class="page">
+  <p class="eyebrow">Mini Hunter V2.8 · Wheel Alignment preview</p>
+  <h1>Make the robot drive straight</h1>
+  <p class="lead">Run once with zero trim. Keep that path, slow the stronger wheel, and run again.</p>
+  <nav class="jump" aria-label="On this page"><a href="#wheel-lab">Try it in the arena</a><a href="#sinyas">Find it in Sinyas ↓</a><a href="/twentynine-robotics-guides/mini-hunter/calibration/wheel-alignment-v2-8.html">Student guide</a><a href="/twentynine-robotics-guides/Line%20Tune%20-%20arena%20simulator.html">Line Tune simulator</a></nav>
+  <section id="wheel-lab" aria-labelledby="lab-title">
+    <h2 id="lab-title">Compare two straight runs</h2>
+    <div class="sim-layout">
+      <div class="arena-panel">
+        <div class="arena-heading"><span>48-inch arena · 2-inch white line</span><strong id="phase">Ready</strong></div>
+        <div class="buttons primary-controls"><button id="run" class="primary" type="button">Start</button><button id="reset" type="button">Reset run</button></div>
+        <svg id="ring" viewBox="-665 -665 1330 1330" role="img" aria-labelledby="wheel-arena-title"><title id="wheel-arena-title">Mini Hunter’s current, saved, and straight reference paths</title>
+          <g id="circle-arena"><circle r="609.6" fill="#f8fafc"/><circle r="558.8" fill="#10141c"/></g>
+          <g id="square-arena" visibility="hidden"><rect x="-609.6" y="-609.6" width="1219.2" height="1219.2" fill="#f8fafc"/><rect x="-558.8" y="-558.8" width="1117.6" height="1117.6" fill="#10141c"/></g>
+          <path d="M0 395V-530" stroke="#627389" stroke-width="4" stroke-dasharray="11 17"/>
+          <path id="saved-trail" class="trail saved"/><path id="live-trail" class="trail live"/>
+          <g id="saved-pose" visibility="hidden"/><g id="robot"/>
+        </svg>
+        <div class="legend"><span class="line-key current">Current path</span><span class="line-key previous">Saved path</span><span class="line-key">Gray line is straight</span></div>
+        <dl class="readings"><div><dt>Drift from center</dt><dd id="drift">0 mm</dd></div><div><dt>Distance forward</dt><dd id="distance">0 mm</dd></div><div><dt>Left / right command</dt><dd id="command">—</dd></div><div><dt>Heading from straight</dt><dd id="heading">0°</dd></div></dl>
+        <p class="baseline" id="saved-label">No comparison saved.</p>
+        <div class="buttons comparison-controls"><button id="save-path" type="button" disabled>Keep path to compare</button><button id="clear-path" type="button" disabled>Clear saved path</button></div>
+      </div>
+      <form class="controls" id="controls">
+        <div class="row"><label>Arena<select id="shape"><option value="circle">Circular</option><option value="square">Square</option></select></label><label>Test speed<select id="speed"><option value="0">Low · 25%</option><option value="1">Medium · 50%</option><option value="2">High · 80%</option></select></label></div>
+        <fieldset><legend>Wheel trim</legend>
+          <div class="row"><button id="minus" type="button" aria-label="Decrease trim by 0.5">− 0.5</button><button id="plus" type="button" aria-label="Increase trim by 0.5">+ 0.5</button></div>
+          <label class="placement-control">Trim for this speed (%)<input id="trim" type="number" min="-20" max="20" step="0.5" value="0" required></label>
+          <p class="help" id="trim-help">Zero trim sends equal power. Try walking through the four steps below.</p>
+          <p class="help" id="anchor-trims"></p>
+        </fieldset>
+        <p id="status" role="status">Press Start. Watch which way the robot drifts.</p>
+        <details><summary>Robot, surface, and pull</summary>
+          <p>The example starts with the left wheel a little weaker. Change the pull to try the opposite side. Trim reduces the wheel command by a percentage of its current power.</p>
+          <div class="row"><label>Example pull<select id="pull"><option value="left">Left</option><option value="right">Right</option><option value="none">Equal wheels</option></select></label><label>Weaker wheel loss (%)<input id="loss" type="number" min="0" max="20" step="0.5" value="8" required></label></div>
+          <div class="row settings-row" id="motion-controls"></div>
+        </details>
+        <p class="help">The preview stops the test when either front sensor sees white. The wheels then slow according to the modeled grip. Press Stop whenever you want to end a test.</p>
+      </form>
+    </div>
+  </section>
+  <section id="sinyas" aria-labelledby="wheel-guide-title">
+    <h2 id="wheel-guide-title">Do the same test in Sinyas</h2>
+    <ol class="flow">
+      <li><h3>Open Wheel Alignment on the robot</h3><p>On the robot, choose <strong>CAL → Wheel Alignment</strong>, then tap SW2. Leave this tool open before connecting.</p><figure><img src="/twentynine-robotics-guides/_preview/illustrations/oled/v28-wheel-trim.svg" alt="Mini Hunter OLED showing Wheel Trim and Open Wheel Alignment"></figure></li>
+      <li><h3>Connect and load the current trims</h3><p>In Sinyas, connect to your Mini Hunter. Choose <strong>Wheel Alignment</strong> and tap <strong>Load from robot</strong>.</p><figure><img src="/twentynine-robotics-guides/arena-preview/wheel-drawer.png" alt="Sinyas menu with Wheel Alignment highlighted"></figure></li>
+      <li><h3>Start low and watch which way it pulls</h3><p>Put the robot on a clear floor. Choose <strong>Low · 25%</strong>, tap <strong>Start</strong>, then stop after a short run. Drifts left? Tap <strong>+</strong>. Drifts right? Tap <strong>−</strong>.</p><figure><img src="/twentynine-robotics-guides/arena-preview/wheel-controls.png" alt="Sinyas Wheel Alignment speed choices and half-point trim controls"></figure></li>
+      <li><h3>Repeat, then save</h3><p>Run the same test again after each change. Try Medium and High only when there is room. Stop the test before tapping <strong>Save to robot</strong>.</p><figure><img src="/twentynine-robotics-guides/arena-preview/wheel-save.png" alt="Sinyas Wheel Alignment Save to robot and Start controls"></figure></li>
+    </ol>
+    <a href="https://aj-morales99.github.io/twentynine-robotics-guides/mini-hunter/calibration/wheel-alignment-v2-8.html">Read the published Wheel Alignment guide ↗</a>
+  </section>
+</main></body></html>

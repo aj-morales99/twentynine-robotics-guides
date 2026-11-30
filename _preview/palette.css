@@ -1,0 +1,28 @@
+:root {
+  --guide-page: #101011;
+  --guide-surface: #18181a;
+  --guide-raised: #222225;
+  --guide-ink: #f5f2f2;
+  --guide-muted: #c8c0c0;
+  --guide-line: #403c3f;
+  --guide-link: #ee9a9a;
+  --guide-red: #dd8587;
+  --guide-red-hover: #efa1a2;
+  --guide-button-ink: #211112;
+  --guide-accent-bg: #302124;
+  --guide-focus: #f0adad;
+}
+:root[data-theme="light"], .light, .workshop {
+  --guide-page: #ffffff;
+  --guide-surface: #f8f7f7;
+  --guide-raised: #f1efef;
+  --guide-ink: #272223;
+  --guide-muted: #595254;
+  --guide-line: #ded7d8;
+  --guide-link: #9c4149;
+  --guide-red: #a94d54;
+  --guide-red-hover: #913f47;
+  --guide-button-ink: #ffffff;
+  --guide-accent-bg: #f6e9e9;
+  --guide-focus: #a94d54;
+}

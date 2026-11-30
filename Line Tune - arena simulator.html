@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Tune Arena Simulator · Mini Hunter V2.8</title>
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/line-recovery.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/simulator.js" defer></script>
+<link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
+<script src="/twentynine-robotics-guides/_preview/guide-theme.js"></script>
+</head>
+<body>
+<header><div class="page header"><strong>Twentynine Robotics</strong><a href="https://aj-morales99.github.io/twentynine-robotics-guides/mini-hunter/calibration/line-tune-v2-8.html">Published guide ↗</a><button type="button" class="preview-theme-toggle">Light mode</button></div></header>
+<main class="page">
+  <p class="eyebrow">Mini Hunter V2.8 · Line Tune preview</p>
+  <h1>Try your line recovery</h1>
+  <p class="lead">See where the robot backs up and turns on a 48-inch arena. Keep one run, change a setting, and compare the paths.</p>
+  <nav class="jump" aria-label="On this page"><a href="#arena">Arena simulator</a><a href="#sinyas">Find the settings in Sinyas ↓</a><a href="/twentynine-robotics-guides/mini-hunter/calibration/line-tune-v2-8.html">Student guide</a><a href="/twentynine-robotics-guides/Enemy%20Detection%20-%20arena%20simulator.html">Enemy Detection and Auto modes →</a><a href="/twentynine-robotics-guides/Wheel%20Alignment%20-%20arena%20simulator.html">Wheel Alignment →</a></nav>
+
+  <section id="arena" aria-labelledby="arena-title">
+    <h2 id="arena-title">Arena simulator</h2>
+    <div class="sim-layout">
+      <div class="arena-panel">
+        <div class="arena-heading"><span id="arena-description">48-inch circle · 2-inch white line</span><strong id="phase">Ready</strong></div>
+        <div class="buttons primary-controls"><button id="run" type="button" class="primary">Run</button><button id="reset" type="button">Reset run</button></div>
+        <svg id="ring" viewBox="-665 -665 1330 1330" role="img" aria-labelledby="ring-title ring-desc">
+          <title id="ring-title">Top-down Mini Hunter line recovery simulation</title>
+          <desc id="ring-desc">The robot has rear wheels, a front blade, and two front line sensors. Current and saved paths trace the center of its rear axle.</desc>
+          <g id="circle-arena"><circle r="609.6" fill="#f8fafc"/><circle r="558.8" fill="#10141c"/></g>
+          <g id="square-arena" visibility="hidden"><rect x="-609.6" y="-609.6" width="1219.2" height="1219.2" rx="0" fill="#f8fafc"/><rect x="-558.8" y="-558.8" width="1117.6" height="1117.6" fill="#10141c"/></g>
+          <path d="M-21 0H21 M0 -21V21" stroke="#606e80" stroke-width="2"/>
+          <path id="saved-trail" class="trail saved"/><path id="live-trail" class="trail live"/>
+          <g id="saved-pose" visibility="hidden" aria-hidden="true"></g>
+          <g id="robot" aria-hidden="true"></g>
+        </svg>
+        <div class="legend"><span class="line-key current">Current path</span><span class="line-key previous">Saved path</span><span class="line-key sensor">Sensor sees white</span></div>
+        <dl class="readings">
+          <div><dt>Front left / right</dt><dd id="sensors">Black / Black</dd></div>
+          <div><dt>Last line hit</dt><dd id="hit">—</dd></div>
+          <div><dt>Last reverse</dt><dd id="reverse">—</dd></div>
+          <div><dt>Last pivot</dt><dd id="pivot">—</dd></div>
+        </dl>
+        <p class="baseline" id="baseline">No comparison path saved.</p>
+        <div class="buttons comparison-controls"><button id="save" type="button" disabled>Keep path to compare</button><button id="clear" type="button" disabled>Clear saved path</button></div>
+      </div>
+
+      <form id="controls" class="controls" aria-label="Simulation controls">
+        <div class="row"><label>Arena<select id="shape"><option value="circle">Circular</option><option value="square">Square</option></select></label><label>Starting angle<select id="approach"><option value="left">Left side leads</option><option value="right">Right side leads</option><option value="both">Head-on</option></select></label></div>
+        <label class="placement-control">Starting placement<select id="placement"><option value="approach">On black · drive toward the line</option><option value="left-line">Left sensor already on white</option><option value="right-line">Right sensor already on white</option><option value="both-line">Both sensors already on white</option><option value="backward">Back toward boundary · sensors on black</option></select></label>
+        <div class="row"><label>Sinyas preset<select id="preset"><option value="one">1 kg</option><option value="three">3 kg</option></select></label><label>Forward power (%)<input id="forward" type="number" min="5" max="100" value="28" required></label></div>
+        <div class="row playback"><label>Playback speed<select id="playback"><option value="0.25">¼× slow motion</option><option value="0.5" selected>½× slow motion</option><option value="1">1× modeled time</option></select></label></div>
+        <p class="help">Reset returns the robot to its start and keeps the saved path. Playback speed only changes how fast you watch the example. With variation on, even a head-on start can drift and reach one sensor first.</p>
+        <fieldset><legend>Line Tune values</legend>
+          <label>Settings group<select id="group"><option value="left">Left sensor</option><option value="right">Right sensor</option><option value="both">Both sensors</option><option value="shared">Shared</option></select></label>
+          <div id="fields" class="row"></div>
+        </fieldset>
+        <details><summary>Robot and motor assumptions</summary>
+          <p>180 × 180 mm body, 30 mm wide rear silicone tires, two front line sensors, and five distance sensors. The model assumes a 150 mm track width.</p>
+          <div class="row" id="motion-controls"></div>
+          <p><strong id="top-speed"></strong> Mass and estimated motor torque affect acceleration and turning inertia. Grip also limits braking. Line presets change the recovery values. Set the actual robot mass separately.</p>
+        </details>
+        <p id="status" role="status">Change one value between runs to see what it does.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="sinyas" aria-labelledby="guide-title">
+    <h2 id="guide-title">Find the same settings on your robot</h2>
+    <p>First <a href="https://aj-morales99.github.io/twentynine-robotics-guides/mini-hunter/calibration/sensor-check-v2-8.html#check-the-white-line">check the line sensors and adjust their thresholds in Sensor Check</a>. Use Line Tune to adjust what the robot does when it reaches the white boundary.</p>
+    <ol class="flow">
+      <li><h3>Open Line Tune on the robot</h3><p>In CAL Mode, tap SW1 until you see Line Tune. Tap SW2 and leave this screen open before connecting.</p>
+        <figure><img src="/twentynine-robotics-guides/_preview/illustrations/oled/v28-line-tune-open.svg" alt="OLED showing Line Tune, Open Sinyas Setup, and Hold to Exit"><figcaption>Look for “Open Sinyas Setup” on the OLED.</figcaption></figure></li>
+      <li><h3>Connect in Sinyas</h3><p>Open <strong>Menu → Bluetooth</strong>. Tap <strong>Connect</strong> beside your paired robot and wait for <strong>Mini Hunter</strong> under Connected.</p>
+        <figure><img src="/twentynine-robotics-guides/arena-preview/connect.png" alt="Sinyas Bluetooth device list with Mini Hunter showing Connected"><figcaption>After connecting, the button changes to Disconnect. Look for Mini Hunter under the green status.</figcaption></figure></li>
+      <li><h3>Choose Line Detection Tuning</h3><p>Open the menu and tap <strong>Line Detection Tuning</strong>.</p>
+        <figure><img src="/twentynine-robotics-guides/arena-preview/drawer.png" alt="Sinyas menu with Line Detection Tuning highlighted"><figcaption>The Mini Hunter profile unlocks the tuning options.</figcaption></figure></li>
+      <li><h3>Choose which recovery to change</h3><p>Tap <strong>Load from robot</strong> or pick a <strong>Line profile</strong>. Select <strong>Left</strong>, <strong>Right</strong>, or <strong>Both</strong> for a specific hit. <strong>Shared</strong> sets the timing for every hit.</p>
+        <figure><img src="/twentynine-robotics-guides/arena-preview/recovery-tabs.png" alt="Sinyas Left, Right, Both, and Shared tabs above the recovery settings"><figcaption>These are the same groups you can edit in the simulator. Scroll the fields if Turn time is below the screen.</figcaption></figure></li>
+      <li><h3>Test, stop, and save</h3><p>Start with <strong>Enemy detection</strong> off and the wheels raised. Tap <strong>Start test</strong>. Stop the test before tapping <strong>Save to robot</strong>.</p>
+        <figure><img src="/twentynine-robotics-guides/arena-preview/start-test.png" alt="Sinyas Forward speed, Enemy detection toggle, and highlighted Start test button"><figcaption>Start on the stand with forward speed at 0%.</figcaption></figure>
+        <figure><img src="/twentynine-robotics-guides/arena-preview/test-save.png" alt="Sinyas footer with Load from robot, Line profile, and highlighted Save to robot button"><figcaption>Only Save to robot writes your settings to the robot.</figcaption></figure></li>
+    </ol>
+    <a href="https://aj-morales99.github.io/twentynine-robotics-guides/mini-hunter/calibration/line-tune-v2-8.html#3-understand-the-shared-settings">Read what each Shared value does ↗</a>
+  </section>
+</main>
+</body>
+</html>

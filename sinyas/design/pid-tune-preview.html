@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinyas PID Tune · Design preview</title>
+<style>
+:root{color-scheme:dark;--base:#111113;--panel:#1a1a1d;--ink:#f5f4f5;--muted:#bcb9c0;--rule:#363438;--red:#e44b5f;--green:#73e5a3;font:15px system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#242326;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:20px}
+main{background:#111113;color:#f5f4f5;width:min(850px,100%);border-radius:14px;box-shadow:0 12px 35px #0004;overflow:hidden}
+header,footer{padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--rule)}
+h1,h2,p{margin:0}
+h1{font-size:23px;letter-spacing:-.018em}
+h2{font-size:15px}
+header p,footer p,small{color:var(--muted);font-size:12px}
+#link{font-size:13px;color:var(--green);display:flex;align-items:center;gap:8px}
+#link::before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;padding:17px 22px}
+.parameters{display:grid;gap:10px}
+.control{display:grid;grid-template-columns:105px minmax(70px,1fr) 55px;gap:9px;align-items:center;font-size:13px;min-height:36px}
+.control small{display:block;font-size:11px;margin-top:1px}
+input{width:100%;accent-color:var(--red);height:28px;margin:0}
+output,dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.telemetry{min-width:0;background:#1a1a1d;color:#f5f4f5;border-radius:12px;padding:12px 14px}
+.headline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+#bench{color:var(--muted);font-size:12px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;font-size:13px;border-bottom:1px solid var(--rule)}
+dl div:last-child{border-bottom:0}
+dt{color:var(--muted)}
+footer{border-top:1px solid var(--rule)}
+button{font:inherit;font-size:13px;font-weight:650;color:white;border:0;border-radius:7px;background:#c52a3b;min-height:42px;min-width:125px;padding:0 16px;cursor:pointer}
+button:hover{background:#db374a}
+:focus-visible{outline:2px solid #f57988;outline-offset:3px}
+@media(max-width:580px){body{padding:8px}section{gap:12px;padding:12px}.control{grid-template-columns:75px minmax(40px,1fr) 47px;gap:4px}header,footer{padding:10px 12px}}
+@media(max-height:370px){
+  header,footer{padding-top:8px;padding-bottom:8px}
+  section{padding-top:8px;padding-bottom:8px}
+  .parameters{gap:4px}
+  .control{min-height:32px}
+  .headline{margin-bottom:5px}
+  dl div{padding:4px 0}
+  button{min-height:38px}
+}
+@media(max-width:420px){section{grid-template-columns:1fr}}
+</style>
+<main>
+  <header>
+    <div><h1>PID Tune</h1><p>Sinyas · Design preview</p></div>
+    <span id="link">Board ready</span>
+  </header>
+  <section>
+    <div class="parameters" aria-label="Tuning">
+      <label class="control"><span>Kp<small>Turn response</small></span><input type="range" min="0" max="2000" step="10" value="600" data-divisor="1000"><output>0.600</output></label>
+      <label class="control"><span>Kd<small>Turn damping</small></span><input type="range" min="0" max="100" step="1" value="10" data-divisor="1000"><output>0.010</output></label>
+      <label class="control"><span>Turn limit<small>0–100%</small></span><input type="range" min="0" max="100" value="50"><output>50%</output></label>
+      <label class="control"><span>Forward speed<small>0–100%</small></span><input id="forward" type="range" min="0" max="100" value="0" disabled><output>0%</output></label>
+    </div>
+    <div class="telemetry">
+      <div class="headline"><h2>Sensor readings</h2><span id="bench">Stopped</span></div>
+      <dl>
+        <div><dt>Left / Center / Right</dt><dd>32 / 25 / 40 cm</dd></div>
+        <div><dt>Outer left / right</dt><dd>58 / 61 cm</dd></div>
+        <div><dt>Steering error</dt><dd>Left 14</dd></div>
+        <div><dt>Motion</dt><dd id="motion">Stopped</dd></div>
+      </dl>
+    </div>
+  </section>
+  <footer><p>Board setup · CAL MODE → PID Tune</p><button id="run">Start tuning</button></footer>
+</main>
+<script>
+const start = document.querySelector('#run');
+const forward = document.querySelector('#forward');
+let running = false;
+function updateField(input) {
+  input.nextElementSibling.value = input.dataset.divisor
+    ? (input.value / Number(input.dataset.divisor)).toFixed(3)
+    : input.value + '%';
+  document.querySelector('#motion').textContent = running
+    ? forward.value == 0 ? 'Pivot only' : 'Forward allowed'
+    : 'Stopped';
+}
+for (const input of document.querySelectorAll('input'))
+  input.addEventListener('input', () => updateField(input));
+start.onclick = () => {
+  running = !running;
+  forward.value = 0;
+  forward.disabled = !running;
+  start.textContent = running ? 'Stop tuning' : 'Start tuning';
+  document.querySelector('#bench').textContent = running ? 'Tracking' : 'Stopped';
+  updateField(forward);
+};
+</script>
+</html>

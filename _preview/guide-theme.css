@@ -1,0 +1,112 @@
+@import url("palette.css");
+@import url("guide-shell.css");
+@font-face {
+  font-family: Roboto;
+  src: url("../../Mini%20Hunter%20landing%20concepts/roboto-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root[data-theme] {
+  --ink: var(--guide-ink);
+  --muted: var(--guide-muted);
+  --surface: var(--guide-surface);
+  --surface-raised: var(--guide-raised);
+  --soft: var(--guide-page);
+  --line: var(--guide-line);
+  --brand: var(--guide-link);
+  --brand-strong: var(--guide-link);
+  --brand-soft: var(--guide-accent-bg);
+  --accent: var(--guide-focus);
+  --header: var(--guide-surface);
+}
+body { font-family: Roboto, Arial, sans-serif; }
+::selection { color: var(--guide-ink); background: var(--guide-accent-bg); }
+.preview-theme-toggle {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  margin-inline-start: auto;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.preview-theme-toggle:hover { background: var(--surface-raised); }
+.preview-calibration { font-size: 1.0625rem; line-height: 1.65; }
+.preview-calibration .calibration-hero { padding-bottom: 1.25rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+.preview-calibration h1 { font-size: clamp(2.2rem, 5vw, 3.35rem); letter-spacing: -.035em; line-height: 1.12; }
+.preview-calibration h2 { margin-top: 1.9rem; font-size: clamp(1.35rem, 3vw, 1.7rem); letter-spacing: -.02em; line-height: 1.22; }
+.preview-calibration p { max-width: 70ch; }
+.preview-calibration .calibration-breadcrumb { margin-bottom: 1rem; }
+.preview-calibration .calibration-hero p { margin: .7rem 0 0; color: var(--muted); }
+.preview-calibration .calibration-hero h1 { margin-bottom: 0; }
+.preview-calibration .calibration-outline { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .4rem 0 .75rem; border-bottom: 1px solid var(--line); }
+.preview-calibration .calibration-outline a { display: inline-flex; align-items: center; min-height: 44px; }
+.preview-calibration .calibration-label {
+  display: block;
+  padding: .1rem 0 .35rem;
+  color: var(--brand-strong);
+  font-size: .875rem;
+  font-weight: 750;
+}
+.preview-calibration .guide-figure:has(.calibration-label) {
+  margin: 1.15rem 0 1.5rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+}
+.preview-calibration .guide-figure:has(.calibration-label) img { width: min(100%, 48rem); border-radius: .35rem; }
+.preview-calibration img[data-dark-src] { background: transparent; }
+.preview-calibration .guide-figure--compact:has(.calibration-label) img { width: min(100%, 33rem); }
+.preview-calibration .guide-figure figcaption { margin-top: .5rem; }
+.preview-calibration .calibration-lesson-nav { margin-top: 2rem; }
+.preview-calibration .primary-action, .preview-calibration .calibration-lesson-nav a[rel="next"] {
+  background: var(--guide-red);
+  color: var(--guide-button-ink);
+}
+.preview-calibration .primary-action:hover, .preview-calibration .calibration-lesson-nav a[rel="next"]:hover { background: var(--guide-red-hover); }
+.preview-calibration .calibration-lesson-nav a[rel="next"] :is(span, strong) { color: inherit; }
+.preview-calibration .calibration-safety { border: 1px solid var(--line); background: var(--guide-accent-bg); }
+.preview-calibration .calibration-ready {
+  margin-top: 1.6rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--surface);
+}
+.preview-calibration .calibration-ready p { margin: .2rem 0 0; }
+.preview-calibration .board-key {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.preview-calibration .board-key li {
+  display: grid;
+  grid-template-columns: 1.65rem 1fr;
+  align-items: start;
+  gap: .65rem;
+  margin: 0;
+}
+.board-marker {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--guide-red);
+  color: var(--guide-button-ink);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.preview-calibration .board-key p { margin: .13rem 0 0; color: var(--muted); }
+@media (max-width: 40rem) {
+  .preview-calibration .calibration-outline { gap: 0 .8rem; }
+  .preview-calibration .guide-figure:has(.calibration-label) { padding: .55rem; }
+  .preview-calibration .board-key { grid-template-columns: 1fr; }
+}
