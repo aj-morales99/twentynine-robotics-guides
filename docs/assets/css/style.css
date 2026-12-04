@@ -318,6 +318,9 @@ pre code { background: transparent; color: inherit; padding: 0; border: 0; }
 .product-card:hover { color: var(--ink); transform: translateY(-4px); border-color: var(--brand); box-shadow: 0 20px 42px rgba(0, 0, 0, 0.23); }
 .product-card--planned { opacity: 0.72; }
 .product-card__mark { width: 54px; height: 54px; display: grid; place-items: center; color: #fff; background: #25344b; border-radius: 14px; font-size: 0.9rem; font-weight: 900; }
+a.product-card.product-card--abtik { grid-template-columns: minmax(0, 1fr); }
+.product-card__media { position: relative; display: block; background: #131313; overflow: hidden; aspect-ratio: 1.86; border-radius: 0.5rem; }
+.product-card__media img { position: absolute; inset: 0 auto auto 0; display: block; width: 100%; height: auto; transform: translateY(1px) scaleY(0.92); transform-origin: top center; filter: saturate(0.84) brightness(0.98); }
 .product-card--ready .product-card__mark { background: linear-gradient(145deg, #2b7cff, #164aa1); box-shadow: 0 8px 24px rgba(43, 124, 255, 0.25); }
 .product-card--sinyas { grid-template-columns: 82px minmax(0, 1fr); }
 .sinyas-logo { display: block; }

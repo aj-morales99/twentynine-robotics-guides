@@ -114,6 +114,10 @@
               <a data-guide-path="/hammerhead/assembly/soccerbot-gladiator-attachment.html" href="{{ '/hammerhead/assembly/soccerbot-gladiator-attachment.html' | relative_url }}">Soccerbot Gladiator attachment <span class="tree-status pending">Pending</span></a>
             </div>
           </details>
+          <details class="kit-tree__kit" data-kit-path="/abtik/">
+            <summary><span>Abtik</span><span class="tree-status pending">Coming soon</span></summary>
+            <div class="kit-tree__children"><a class="nav-top-level" data-guide-path="/abtik/" href="{{ '/abtik/' | relative_url }}">Overview</a></div>
+          </details>
           <details class="kit-tree__kit" data-kit-path="/blt-n20/">
             <summary><span>BLT-N20 Beta Basic Line Tracing Kit</span><span class="tree-status pending">Pending</span></summary>
             <div class="kit-tree__children"><a class="nav-top-level" data-guide-path="/blt-n20/" href="{{ '/blt-n20/' | relative_url }}">Overview <span class="tree-status pending">Pending</span></a></div>
@@ -209,7 +213,7 @@
             ]
           }
         };
-        const kitMarkers = ["/sinyas/", "/mini-hunter/", "/micro-hunter/", "/hammerhead/", "/blt-n20/"];
+        const kitMarkers = ["/sinyas/", "/mini-hunter/", "/micro-hunter/", "/hammerhead/", "/abtik/", "/blt-n20/"];
         const activeKitMarker = kitMarkers.find(function (kit) { return location.pathname.indexOf(kit) >= 0; });
         const marker = activeKitMarker || "/mini-hunter/";
         const activeGuideSet = guideSets[activeKitMarker];
