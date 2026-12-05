@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="title">
+  <title id="title">AGI Line Tracing Timer</title>
+  <defs>
+    <path id="h" d="M8 0h44l8 8-8 8H8L0 8z"/>
+    <path id="v" d="M8 0l8 8v44l-8 8-8-8V8z"/>
+  </defs>
+  <g fill="#ff4057">
+    <g transform="translate(42 0)">
+      <use href="#h" x="8"/>
+      <use href="#h" x="8" y="52"/>
+      <use href="#v" y="8"/>
+      <use href="#v" x="68" y="8"/>
+      <use href="#v" y="60"/>
+      <use href="#v" x="68" y="60"/>
+    </g>
+    <g transform="translate(140 0)">
+      <use href="#h" x="8"/>
+      <use href="#h" x="8" y="52"/>
+      <use href="#h" x="8" y="104"/>
+      <use href="#v" y="8"/>
+      <use href="#v" y="60"/>
+      <use href="#v" x="68" y="60"/>
+    </g>
+    <g transform="translate(238 0)">
+      <use href="#h" x="8"/>
+      <use href="#h" x="8" y="104"/>
+      <use href="#v" x="30" y="8"/>
+      <use href="#v" x="30" y="60"/>
+    </g>
+  </g>
+  <text x="180" y="144" fill="#f5f1f2" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="3" text-anchor="middle">LINE TRACING TIMER</text>
+</svg>
