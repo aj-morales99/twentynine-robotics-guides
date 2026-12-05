@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinyas · Remote Start preview</title>
+<style>
+  :root{color-scheme:dark;font:14px/1.45 Roboto,"Segoe UI",sans-serif;background:#202023;color:#f0dedd}
+  *{box-sizing:border-box}
+  body{margin:0;padding:clamp(12px,4vw,40px)}
+  main{max-width:940px;margin:auto}
+  .phone{position:relative;background:#111113;border:1px solid #45393a;border-radius:10px;overflow:hidden}
+  .setup,.action{padding:clamp(14px,2.6vw,24px)}
+  header{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);align-items:center;min-height:49px;border-bottom:1px solid #45393a}
+  .brand{display:flex;align-items:center;gap:5px;min-width:0;padding-left:9px}
+  #open-menu{display:grid;place-items:center;background:transparent;border:0;flex:0 0 48px;height:48px;padding:0}
+  .brand-copy{min-width:0}
+  .brand img{display:block;width:min(88px,100%);height:24px;object-fit:contain;object-position:left}
+  .brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:14px}
+  header h1{font-size:16px;font-weight:550;line-height:1.15;margin:0;padding-inline:3px;text-align:center}
+  .connection{display:grid;justify-items:end;padding-right:12px}
+  #link{display:flex;align-items:center;gap:6px;color:#73e5a3;font-size:12px;font-weight:600}
+  #link::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  #link[data-lost]{color:#d7c1c1}
+  .connection .robot{font-size:11px}
+  .panel{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr)}
+  .setup{border-right:1px solid #45393a;display:grid;align-content:center;gap:12px}
+  .setup h2{margin:0;font-size:16px;font-weight:600}
+  label{display:grid;gap:5px;font-weight:500}
+  .hint,.robot,.detail,.simulation p{color:#d7c1c1;margin:0}
+  button,select,.nav-entry{border-radius:10px;border:1px solid #9f8c8b;color:inherit;background:transparent;font:inherit;min-height:44px;padding:8px 12px}
+  button{cursor:pointer}
+  select{width:100%;min-width:0;padding-inline:8px;font-size:14px;background:#111113}
+  select:disabled,button:disabled{opacity:.5;cursor:default}
+  button:focus-visible,select:focus-visible{outline:2px solid #ff99a4;outline-offset:3px}
+  .action{display:grid;place-items:center;min-width:0}
+  .match{display:grid;justify-items:center;align-content:center;gap:8px;text-align:center;min-width:0}
+  #state{font-size:clamp(1rem,2.5vw,1.28rem);font-weight:550;line-height:1.2;font-variant-numeric:tabular-nums}
+  #action{
+    --hold-progress:0turn;
+    display:grid;place-content:center;gap:4px;position:relative;isolation:isolate;
+    width:clamp(126px,22vw,190px);aspect-ratio:1;border-radius:50%;
+    background:#c52a3b;border:1px solid #c52a3b;color:white;
+    font-weight:700;font-size:clamp(1.35rem,4vw,2rem);line-height:1;
+    touch-action:none;user-select:none;padding:0;
+  }
+  #action[data-active]{background:#39171c}
+  #action[data-holding]::before{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;
+    background:conic-gradient(#f36977 var(--hold-progress),transparent 0);
+    mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);
+  }
+  #action-hint{font-size:12px;font-weight:600;color:#f0dedd;font-variant-numeric:tabular-nums}
+  #action-hint:empty{display:none}
+  .hint,.detail{font-size:.85rem}
+  .detail{min-height:2.9em;max-width:34ch}
+  .screen-note{padding:8px 16px;background:#1a1a1d;border-radius:5px;color:#d7c1c1;margin:0 10px 9px;font-size:12px}
+  .drawer-layer{position:absolute;inset:0;z-index:2;background:#0009}
+  .drawer{width:min(252px,85%);height:100%;overflow:auto;background:#221919;padding:4px 9px}
+  .drawer-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #524343;padding-left:13px;margin-bottom:4px}
+  .drawer-top strong{font-size:18px}
+  #close-menu,.nav-entry{border:0}
+  .nav-entry{display:flex;align-items:center;gap:16px;width:100%;text-align:left;text-decoration:none;padding-inline:16px}
+  .nav-entry[aria-current]{background:#222226;color:#ff7282}
+  .nav-entry:hover{background:#222226}
+  .nav-entry:focus-visible{outline:2px solid #ff99a4;outline-offset:-2px}
+  .simulation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;margin-top:18px;padding:16px;background:#28282c;border-radius:10px}
+  .simulation h2{font-size:1rem;margin:0 0 5px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .board{position:relative;width:min(100%,360px);justify-self:center;container-type:inline-size}
+  .board img{display:block;width:100%}
+  .oled{position:absolute;left:27.91%;top:30.1%;width:34.94%;height:12.04%;border-radius:2px;
+    background:#090e15;color:#e4f3ff;display:grid;place-content:center;text-align:center;
+    font:600 2.1cqw/1.16 monospace;white-space:nowrap}
+  .oled strong{font-size:3.6cqw;font-weight:700}
+  .oled span:empty{display:none}
+  .board-switch{position:absolute;left:3.2%;width:7.5%;height:7.2%;min-height:0;padding:0;
+    border:1px solid #ff99a4;border-radius:3px;background:transparent}
+  .board-switch:disabled{visibility:hidden}
+  #board-sw1{top:60.2%}
+  #board-sw2{top:70.1%}
+  @media(max-width:560px) and (orientation:portrait){
+    header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+    header h1{font-size:13px}
+    #open-menu{flex-basis:40px}
+    .panel{grid-template-columns:1fr}
+    .setup{border-right:0;border-bottom:1px solid #343237}
+    .setup{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .setup h2,.setup .hint{grid-column:1/-1}
+    .simulation{grid-template-columns:1fr}
+  }
+  @media(max-height:420px) and (orientation:landscape){
+    body{padding:8px}
+    .setup,.action{padding:12px}
+    .setup{gap:10px}
+    .setup label{grid-template-columns:minmax(0,1fr) minmax(60px,42%);align-items:center}
+    .setup select{min-height:40px;padding-block:4px}
+    #action{width:clamp(112px,39vh,152px)}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="phone" aria-label="Sinyas landscape mockup">
+    <header>
+      <div class="brand">
+        <button id="open-menu" type="button" aria-label="Open menu" aria-controls="preview-menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <div class="brand-copy">
+          <img src="../assets/wordmark.png" alt="Sinyas">
+          <small>Bluetooth Controller · v1.1.1</small>
+        </div>
+      </div>
+      <h1>Remote Start</h1>
+      <div class="connection"><div id="link">Connected</div><div class="robot">Mini Hunter</div></div>
+    </header>
+    <div class="panel">
+      <div class="setup">
+        <h2>Match setup</h2>
+        <label>Auto mode
+          <select id="mode">
+            <option value="1" data-name="Creep forward">Mode 1</option>
+            <option value="2" data-name="Spin left">Mode 2</option>
+            <option value="3" data-name="Spin right">Mode 3</option>
+            <option value="4" data-name="Search forward">Mode 4</option>
+            <option value="5" data-name="Left opening">Mode 5</option>
+            <option value="6" data-name="Right opening">Mode 6</option>
+            <option value="7" data-name="Flag drop">Mode 7</option>
+            <option disabled>Mode 8 · Empty</option>
+            <option disabled>Mode 9 · Empty</option>
+            <option disabled>Mode 10 · Empty</option>
+          </select>
+        </label>
+        <label>Starting delay
+          <select id="delay">
+            <option value="0">0 s</option>
+            <option value="1">1 s</option><option value="2">2 s</option>
+            <option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option>
+          </select>
+        </label>
+          <label>Hold to stop
+            <select id="stop-hold">
+              <option value="500">0.5 s</option>
+              <option value="1000">1 s</option>
+              <option value="2000" selected>2 s</option>
+              <option value="3000">3 s</option>
+            </select>
+          </label>
+        <p id="lock" class="hint">Creep forward</p>
+      </div>
+      <div class="action">
+        <div class="match">
+          <div id="state" role="status">Ready to start</div>
+          <button id="action" type="button" aria-describedby="detail">
+            <span id="action-label">Start</span>
+            <span id="action-hint"></span>
+          </button>
+          <p id="detail" class="detail">BT START is open on the robot.</p>
+        </div>
+      </div>
+    </div>
+    <p class="screen-note">On the robot, open <strong>REMOTE → BT START</strong>.</p>
+    <div class="drawer-layer" id="preview-menu" hidden>
+      <nav class="drawer" aria-label="Sinyas preview pages">
+        <div class="drawer-top"><strong>Sinyas</strong><button id="close-menu" type="button">Close</button></div>
+        <a class="nav-entry" href="/twentynine-robotics-guides/sinyas/design/sinyas-preview.html" aria-label="Open Drive preview">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 7 15-7-3-7 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Drive
+        </a>
+        <button class="nav-entry" id="current-page" type="button" aria-current="page">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Remote Start
+        </button>
+      </nav>
+    </div>
+  </section>
+  <section class="simulation" aria-label="FullVision board simulation">
+    <div class="board">
+      <img src="/twentynine-robotics-guides/sinyas/design/fullvision-board.svg" alt="FullVision STM32 V1.6 board with SW1 and SW2 at the lower left">
+      <div class="oled" aria-label="Simulated OLED">
+        <strong id="oled-title">BT START</strong>
+        <span id="oled-middle">Waiting for Sinyas</span>
+        <span id="oled-bottom">Hold SW2 to Exit</span>
+      </div>
+      <button class="board-switch" id="board-sw1" type="button" aria-label="Tap SW1 on the board"></button>
+      <button class="board-switch" id="board-sw2" type="button" aria-label="Tap SW2 on the board"></button>
+    </div>
+    <div>
+      <h2>FullVision board simulation</h2>
+      <p id="board-help">Start from Sinyas or return to REMOTE to try the board menu.</p>
+      <div class="actions">
+        <button id="sw1" type="button">SW1 · Next</button>
+        <button id="sw2" type="button">SW2 · Open</button>
+      </div>
+      <div class="actions">
+        <button id="disconnect" type="button">Simulate disconnect</button>
+        <button id="reopen" type="button">Return to REMOTE</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const mode = byId('mode'), delay = byId('delay'), action = byId('action'), link = byId('link');
+  const stopHold = byId('stop-hold'), actionHint = byId('action-hint');
+  const disconnect = byId('disconnect'), reopen = byId('reopen');
+  const sw1 = byId('sw1'), sw2 = byId('sw2');
+  const boardSw1 = byId('board-sw1'), boardSw2 = byId('board-sw2');
+  const menu = byId('preview-menu'), openMenu = byId('open-menu'), closeMenu = byId('close-menu');
+  const boardMenus = [
+    ['REMOTE', 'SW1 for Modes', 'SW2 to Select'],
+    ['BT MODE', 'SW2 for START/STOP'],
+    ['RC MODE', 'SW2 for START/STOP'],
+    ['BT START', 'SW2 to Open'],
+    ['IR START', 'Coming soon'],
+  ];
+  let phase = 'ready', connected = true, boardMenu = 0, deadline = 0, linkDeadline = 0;
+  let hold = null, ignoreClick = false;
+
+  function show() {
+    const active = ['countdown', 'pending-loss', 'running', 'lost'].includes(phase);
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    mode.disabled = delay.disabled = stopHold.disabled = phase !== 'ready';
+    action.disabled = !connected || phase === 'menu';
+    action.toggleAttribute('data-active', active);
+    byId('action-label').textContent = active ? 'Stop' : 'Start';
+    actionHint.textContent = active && connected ? `Hold ${Number(stopHold.value) / 1000} s` : '';
+    link.textContent = connected ? 'Connected' : 'Disconnected';
+    link.toggleAttribute('data-lost', !connected);
+    document.querySelector('.robot').hidden = !connected;
+    openMenu.disabled = active;
+    byId('lock').textContent = active ? 'Settings locked until the run ends.' : mode.selectedOptions[0].dataset.name;
+    byId('state').textContent = {
+      ready:'Ready to start', countdown:`Starting in ${remaining} s`, running:'Running Auto',
+      'pending-loss':'Link lost during countdown', lost:`Link lost · ${remaining} s`,
+      'signal-lost':'Stopped', menu:'Open BT START',
+    }[phase];
+    byId('detail').textContent = {
+      ready:'BT START is open on the robot.',
+      countdown:'Hold Stop to cancel the countdown.',
+      running:`Mode ${mode.value} is running. Hold Stop to end the run.`,
+      'pending-loss':'Waiting for a heartbeat. The robot stays still.',
+      lost:'The robot stops and returns to REMOTE when the timer ends.',
+      'signal-lost':'Returning to REMOTE.',
+      menu:'Use SW1 to find BT START, then tap SW2.',
+    }[phase];
+    disconnect.disabled = !connected || phase === 'menu';
+    reopen.disabled = phase !== 'ready';
+    sw1.disabled = boardSw1.disabled = phase !== 'menu';
+    sw2.disabled = boardSw2.disabled = phase !== 'menu' || boardMenu !== 3;
+
+    const modeTitle = `Mode ${mode.value}`;
+    const oled = {
+      menu:boardMenus[boardMenu], ready:['BT START', 'Waiting for Sinyas', 'Hold SW2 to Exit'],
+      countdown:['Starting in', `${remaining} s`, modeTitle],
+      'pending-loss':['Starting in', `${Math.max(1, remaining)} s`, modeTitle],
+      running:[modeTitle, '--- RUNNING ---'], lost:[modeTitle, '--- RUNNING ---'],
+      'signal-lost':['BT START', 'SIGNAL LOST', 'Stopped'],
+    }[phase];
+    for (const [index, line] of ['title', 'middle', 'bottom'].entries()) {
+      byId(`oled-${line}`).textContent = oled[index] || '';
+    }
+    byId('board-help').textContent = phase === 'menu'
+      ? 'Tap SW1 to browse. Tap SW2 when BT START appears.'
+      : 'The OLED follows the countdown, run, and stop. No hardware is connected.';
+  }
+  function setMenu(open) {
+    menu.hidden = !open;
+    openMenu.setAttribute('aria-expanded', String(open));
+    for (const element of document.querySelectorAll('.phone > :not(.drawer-layer)')) element.inert = open;
+    (open ? closeMenu : openMenu).focus();
+  }
+  openMenu.addEventListener('click', () => setMenu(true));
+  closeMenu.addEventListener('click', () => setMenu(false));
+  byId('current-page').addEventListener('click', () => setMenu(false));
+  menu.addEventListener('click', event => {
+    if (event.target === menu) setMenu(false);
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+  function cancelHold() {
+    if (!hold) return;
+    cancelAnimationFrame(hold.frame);
+    hold = null;
+    action.removeAttribute('data-holding');
+    action.style.removeProperty('--hold-progress');
+  }
+
+  function beginHold(input) {
+    if (hold || !connected || (phase !== 'running' && phase !== 'countdown')) return;
+    ignoreClick = true;
+    hold = {input, started: performance.now(), duration: Number(stopHold.value)};
+    action.setAttribute('data-holding', '');
+    function tick(now) {
+      const progress = Math.min((now - hold.started) / hold.duration, 1);
+      if (progress < 1) {
+        action.style.setProperty('--hold-progress', `${progress}turn`);
+        hold.frame = requestAnimationFrame(tick);
+        return;
+      }
+      cancelHold();
+      phase = 'ready';
+      show();
+    }
+    hold.frame = requestAnimationFrame(tick);
+  }
+
+  action.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    ignoreClick = false;
+    beginHold(event.pointerId);
+    if (hold?.input === event.pointerId) action.setPointerCapture(event.pointerId);
+  });
+  for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    action.addEventListener(eventName, event => {
+      if (hold?.input === event.pointerId) cancelHold();
+    });
+  }
+  action.addEventListener('keydown', event => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (event.repeat) return;
+    ignoreClick = false;
+    if (phase === 'ready') action.click();
+    else beginHold(event.key);
+  });
+  action.addEventListener('keyup', event => {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (hold?.input === event.key) cancelHold();
+  });
+  action.addEventListener('blur', cancelHold);
+  mode.addEventListener('change', show);
+  window.addEventListener('blur', cancelHold);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelHold();
+  });
+  action.addEventListener('click', () => {
+    if (ignoreClick) {
+      ignoreClick = false;
+      return;
+    }
+    if (phase !== 'ready' || !connected) return;
+    deadline = Date.now() + Number(delay.value) * 1000;
+    phase = Number(delay.value) ? 'countdown' : 'running';
+    show();
+  });
+  disconnect.addEventListener('click', () => {
+    cancelHold();
+    connected = false;
+    if (phase === 'running') {
+      phase = 'lost';
+      deadline = Date.now() + 10000;
+    } else if (phase === 'countdown') {
+      phase = 'pending-loss';
+      linkDeadline = Date.now() + 1500;
+    } else {
+      returnToRemote();
+    }
+    show();
+  });
+  function returnToRemote() {
+    connected = false;
+    boardMenu = 0;
+    phase = 'menu';
+    show();
+  }
+  reopen.addEventListener('click', returnToRemote);
+  sw1.addEventListener('click', () => {
+    boardMenu = (boardMenu + 1) % boardMenus.length;
+    show();
+  });
+  sw2.addEventListener('click', () => {
+    connected = true;
+    phase = 'ready';
+    show();
+  });
+  boardSw1.addEventListener('click', () => sw1.click());
+  boardSw2.addEventListener('click', () => sw2.click());
+  setInterval(() => {
+    const now = Date.now();
+    if (phase === 'signal-lost' && now >= linkDeadline) returnToRemote();
+    if (phase === 'countdown' && now >= deadline) phase = 'running';
+    else if ((phase === 'lost' && now >= deadline) || (phase === 'pending-loss' && now >= linkDeadline)) {
+      phase = 'signal-lost';
+      linkDeadline = now + 600;
+    } else if (!['countdown', 'lost', 'pending-loss'].includes(phase)) return;
+    show();
+  }, 100);
+  show();
+</script>
+</body>
+</html>

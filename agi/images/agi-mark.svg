@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">AGI seven-segment A mark</title>
+  <rect width="120" height="120" rx="22" fill="#09090a"/>
+  <g fill="#ff4057">
+    <path d="M35 18h50l-8 9H43z"/>
+    <path d="M31 25l8 7-4 27-10 6z"/>
+    <path d="M89 25l6 40-10-6-4-27z"/>
+    <path d="M34 57l8-5h36l8 5-8 6H42z"/>
+    <path d="M25 68l10 6 4 27-8 7z"/>
+    <path d="M95 68l-6 40-8-7 4-27z"/>
+  </g>
+</svg>

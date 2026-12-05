@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="595" viewBox="0 0 842 595" role="img" aria-labelledby="title description">
+  <title id="title">Sample official final tally for the Bay Circuit Invitational</title>
+  <desc id="description">Fictional A4 landscape event record with six teams. Switchbacks win in 11.842 seconds. North Loop and Amber Circuit tie for second. Each row gives both attempts, referee finalization times, best duration, rank and final status. Two example signatures appear below the table. A text version accompanies the figure in the guide.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #23262b; font-size: 12px; }
+    .red { fill: #a42836; }
+    .muted { fill: #515561; }
+    .small { font-size: 10px; }
+    .heading { font-weight: bold; }
+    .label { font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+    .thead text { fill: white; font-size: 11px; font-weight: bold; }
+    .row text { font-variant-numeric: tabular-nums; }
+    .row text:nth-of-type(2), .row text:nth-of-type(7) { font-weight: bold; }
+    .row text:nth-of-type(7) { fill: #9c2634; }
+    .row text:last-child { fill: #27553e; font-size: 10px; font-weight: bold; }
+  </style>
+
+  <rect x=".5" y=".5" width="841" height="594" fill="#fff" stroke="#c6c8cc"/>
+  <text x="32" y="55" class="red heading" style="font-size:32px">AGI</text>
+  <text x="33" y="73" class="small muted">RACE DESK  /  v1.0.0</text>
+  <text x="421" y="46" text-anchor="middle" class="heading" style="font-size:21px">Bay Circuit Invitational</text>
+  <text x="421" y="65" text-anchor="middle" class="label muted">LINE TRACING COMPETITION</text>
+  <rect x="712" y="32" width="98" height="26" fill="#f7e6e8"/>
+  <text x="761" y="49" text-anchor="middle" class="label red">SAMPLE</text>
+  <path d="M32 90H810" stroke="#a42836" stroke-width="2"/>
+
+  <text x="32" y="127" class="heading" style="font-size:22px">Official final results</text>
+  <text x="32" y="148" class="muted">6 entries · Times in seconds</text>
+  <text x="810" y="124" text-anchor="end" class="small">Event ID  AGI-20261203-1002-4FD2</text>
+  <text x="810" y="144" text-anchor="end" class="small">Generated  2026-12-03 10:02:41</text>
+
+  <rect x="32" y="171" width="778" height="30" fill="#282a30"/>
+  <g class="thead" transform="translate(0 190)">
+    <text x="44">Rank</text>
+    <text x="88">Team</text>
+    <text x="245">Run 1</text>
+    <text x="321">Run 1 finalized</text>
+    <text x="452">Run 2</text>
+    <text x="527">Run 2 finalized</text>
+    <text x="650">Best</text>
+    <text x="741">Status</text>
+  </g>
+  <g class="row" transform="translate(0 201)">
+    <rect x="32" width="778" height="29" fill="#fff"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">1</text>
+    <text x="88">Switchbacks</text>
+    <text x="245">12.406</text>
+    <text x="321">09:12:18</text>
+    <text x="452">11.842</text>
+    <text x="527">09:42:05</text>
+    <text x="650">11.842</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <g class="row" transform="translate(0 230)">
+    <rect x="32" width="778" height="29" fill="#f2f3f4"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">2</text>
+    <text x="88">North Loop</text>
+    <text x="245">12.118</text>
+    <text x="321">09:15:23</text>
+    <text x="452">12.377</text>
+    <text x="527">09:45:16</text>
+    <text x="650">12.118</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <g class="row" transform="translate(0 259)">
+    <rect x="32" width="778" height="29" fill="#fff"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">2</text>
+    <text x="88">Amber Circuit</text>
+    <text x="245">12.560</text>
+    <text x="321">09:18:44</text>
+    <text x="452">12.118</text>
+    <text x="527">09:48:32</text>
+    <text x="650">12.118</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <g class="row" transform="translate(0 288)">
+    <rect x="32" width="778" height="29" fill="#f2f3f4"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">4</text>
+    <text x="88">Tracksmiths</text>
+    <text x="245">12.921</text>
+    <text x="321">09:21:30</text>
+    <text x="452">12.503</text>
+    <text x="527">09:51:26</text>
+    <text x="650">12.503</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <g class="row" transform="translate(0 317)">
+    <rect x="32" width="778" height="29" fill="#fff"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">5</text>
+    <text x="88">Juniper Labs</text>
+    <text x="245">13.204</text>
+    <text x="321">09:24:11</text>
+    <text x="452">12.887</text>
+    <text x="527">09:54:40</text>
+    <text x="650">12.887</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <g class="row" transform="translate(0 346)">
+    <rect x="32" width="778" height="29" fill="#f2f3f4"/>
+    <path d="M32 29H810" stroke="#ced1d5" stroke-width=".65"/>
+    <g transform="translate(0 19)">
+    <text x="44">6</text>
+    <text x="88">Kestrel Club</text>
+    <text x="245">13.615</text>
+    <text x="321">09:27:08</text>
+    <text x="452">13.209</text>
+    <text x="527">09:57:13</text>
+    <text x="650">13.209</text>
+    <text x="741">FINAL</text>
+    </g>
+  </g>
+  <text x="32" y="397" class="small muted">Both finalization columns use local phone time on December 3, 2026.</text>
+
+  <g fill="none" stroke="#273e65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M103 446q10-21 21-28q4 0-4 21q13-18 17-18q2 1-4 19q10-10 13-10q3-1 0 8q6-11 8-6q-1 8 7 1q3 5 9-2m12-9q2 13 3 18q14-22 19-24q4 1-5 15m-3 6q7-10 10-7q-2 9 5 1q12-19 11-15q-7 20-4 21q4 0 8-5q-1 7 8 3l16-3"/>
+    <path d="M534 428q20-7 43-6m-17 0q-5 7-15 22m15-9q13-23 15-18q-10 22-9 23q10-13 11-9q-2 9 5 5q5-7 6-4q-2 9 8 2m10 7q8-15 11-22q20-1 12 7q-4 4-17 5q13 4 18 12m3-9q7-8 7-4q-3 8 3 5q7-11 5-4l-4 13q12-12 15-14q5 0-1 5q6 0 11-4q-5 9 13 3"/>
+  </g>
+  <path d="M50 454H374 M468 454H792" fill="none" stroke="#848891"/>
+  <text x="50" y="474" class="heading">Mara Vale · Referee 1</text>
+  <text x="468" y="474" class="heading">Theo Reyes · Referee 2</text>
+  <text x="50" y="490" class="small muted">Signed 2026-12-03 10:02:41</text>
+  <text x="468" y="490" class="small muted">Signed 2026-12-03 10:02:41</text>
+
+  <rect x="32" y="520" width="778" height="34" fill="#f1f2f3"/>
+  <text x="44" y="541" class="label">FINALIZED EVENT RECORD</text>
+  <text x="798" y="541" text-anchor="end" class="small">Verification code  7C1A49B2</text>
+  <text x="32" y="575" class="small muted">SAMPLE · Fictional teams, times and signatures</text>
+  <text x="810" y="575" text-anchor="end" class="small muted">Page 1 of 1</text>
+</svg>

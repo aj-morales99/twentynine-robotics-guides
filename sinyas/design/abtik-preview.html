@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinyas Abtik · UI review</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;--base:#111113;--panel:#1a1a1e;--input:#202025;--border:#3a383e;--ink:#f5f2f3;--muted:#c3bec4;--red:#c5293a;--green:#83e0a7}
+*{box-sizing:border-box}
+body{margin:0;background:#17171b;color:var(--ink)}
+main{width:min(960px,100%);margin:0 auto;padding:24px 14px}
+h1{font-size:23px;margin:0 0 3px}h2{font-size:14px;margin:0 0 7px}p{margin:0;color:var(--muted)}
+[hidden]{display:none!important}
+.controls{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 auto 11px;max-width:100%}
+.control-set{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.control-set label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=number]{border:1px solid var(--border);background:var(--input);border-radius:8px}
+button{min-height:42px;padding:0 10px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){background:#302c33}
+button:disabled{opacity:.44;cursor:default}
+:focus-visible{outline:2px solid #ff9ba5;outline-offset:2px}
+select,input[type=number]{height:38px;padding:0 7px;min-width:0}
+.stage{display:grid;justify-items:center;overflow:hidden}
+.phone{--width:720px;--height:360px;width:var(--width);height:var(--height);background:var(--base);font-size:13px;display:grid;grid-template-rows:42px 38px minmax(0,1fr) auto;border:1px solid var(--border);border-radius:11px;overflow:hidden;zoom:var(--fit,1)}
+.app-header,.app-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.app-header{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--border);padding:0 11px}
+.abtik-mark{width:103px;height:32px;object-fit:contain}.link-state{justify-self:end}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:68px;height:auto}
+.app-header>strong{font-size:14px}.link-state{color:var(--green);font-size:11px;font-weight:650;min-width:104px;text-align:right}
+.link-state[data-off]{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:0 8px;border-bottom:1px solid var(--border)}
+.tabs button{min-height:36px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0}
+.tabs button[aria-selected=true]{border-color:#f25868}
+.work{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:0}
+.pane{min-width:0;overflow:auto;padding:9px 12px;scrollbar-width:thin;scrollbar-color:#67606a transparent}
+.pane+.pane{border-left:1px solid var(--border)}
+button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+button.primary:hover:not(:disabled){background:#b32334}
+.app-footer{min-height:55px;border-top:1px solid var(--border);padding:5px 8px}
+#status{min-width:0;max-width:205px;font-size:11px}
+.action-row,.cluster,.turn-tabs{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.action-row{justify-content:flex-end}.action-row button{min-height:44px}
+.cluster{margin:7px 0}
+.turn-tabs button[aria-pressed=true]{border-color:#ef818c;background:#3c262c}
+.data{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.data th,.data td{text-align:left;padding:2px 6px;height:19px;font-size:11px}
+.data th{color:var(--muted);font-weight:650}
+.data tbody tr:nth-child(even){background:var(--panel)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(65px,.57fr);align-items:center;gap:6px;margin:3px 0}
+.field label{font-size:12px}
+.list{display:grid;gap:3px;margin:4px 0}
+#program{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;min-height:52px;background:var(--panel);border:1px solid transparent;border-radius:10px}
+.step[data-selected]{border-color:#a8535e;background:#2c2228}
+.step[data-running]{border-color:var(--green)}
+.step[data-dragging]{opacity:.56}
+.step[data-drop="above"]::after,.step[data-drop="below"]::after{content:"";position:absolute;inset-inline:2px;height:2px;background:#ff9ba5;pointer-events:none}
+.step[data-drop="above"]::after{top:-3px}.step[data-drop="below"]::after{bottom:-3px}
+.step-pick{min-width:0;min-height:49px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px;text-align:left;white-space:normal;background:transparent;border:0;padding:4px 7px}
+.step-label,.step-copy small{color:var(--muted);font-size:11px;font-weight:400}
+.step-copy,.step-copy strong,.step-copy small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step-copy strong{font-weight:650}
+.step-handle{height:44px;width:36px;display:grid;place-items:center;padding:0;background:transparent;border:0;cursor:grab;touch-action:none;user-select:none}
+.step-handle:active{cursor:grabbing}
+.step-handle svg{width:19px;height:19px;fill:currentColor}
+.note{font-size:11px;margin:4px 0}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:15px;max-width:310px}
+dialog::backdrop{background:#0009}
+dialog .cluster{justify-content:flex-end;margin-bottom:0}
+@media(max-width:575px){main{padding:16px 8px}.controls{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="controls">
+    <div><h1>Abtik UI review</h1><p>Interactive Sinyas preview with a simulated robot.</p></div>
+    <div class="control-set">
+      <label>Preview ratio
+        <select id="size">
+          <option value="720x405">16:9 · 720 × 405</option>
+          <option value="720x360" selected>18:9 · 720 × 360</option>
+          <option value="720x324">20:9 · 720 × 324</option>
+          <option value="640x288">Compact · 640 × 288</option>
+        </select>
+      </label>
+      <button id="connection">Simulate disconnect</button>
+      <button id="sw1">Switch SW1 off</button>
+      <button id="sw2" disabled>Press SW2</button>
+    </div>
+  </div>
+
+  <div class="stage">
+  <div class="phone" aria-label="Sinyas phone simulator">
+    <header class="app-header">
+      <div class="brand"><img src="../assets/wordmark.png" alt="Sinyas"></div>
+      <img class="abtik-mark" src="/twentynine-robotics-guides/sinyas/design/abtik-logo-white.svg" alt="Abtik Line Tracing Kit">
+      <span class="link-state" id="link-state">Connected · SW1 on</span>
+    </header>
+    <nav class="tabs" aria-label="Abtik sections" role="tablist">
+      <button role="tab" id="sensors-tab" aria-controls="sensors" aria-selected="true" data-tab="sensors">Sensors</button>
+      <button role="tab" id="tuning-tab" aria-controls="tuning" aria-selected="false" data-tab="tuning">PID Tune</button>
+      <button role="tab" id="program-tab" aria-controls="program" aria-selected="false" data-tab="program">Program</button>
+    </nav>
+
+    <section class="work" id="sensors" role="tabpanel" aria-labelledby="sensors-tab">
+      <div class="pane">
+        <h2>Calibrate over white and black</h2>
+        <p>Place all eight sensors over one color. Hold Abtik still while it averages 32 readings per sensor.</p>
+        <div class="cluster">
+          <button data-capture="white">Get white values</button>
+          <button data-capture="black">Get black values</button>
+        </div>
+      </div>
+      <div class="pane" tabindex="0" aria-label="Sensor results">
+        <table class="data" aria-label="Calibration readings">
+          <thead><tr><th scope="col">Sensor</th><th scope="col">White</th><th scope="col">Black</th><th scope="col">Gap</th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="work" id="tuning" role="tabpanel" aria-labelledby="tuning-tab" hidden>
+      <div class="pane" tabindex="0" aria-label="Line following">
+        <h2>Line following</h2>
+        <div class="field"><label for="speed">Base speed (PWM)</label><input id="speed" data-tune="speed" type="number" min="0" max="255"></div>
+        <div class="field"><label for="kp">Kp</label><input id="kp" data-tune="kp" type="number" step=".001" min="0" max="2"></div>
+        <div class="field"><label for="kd">Kd</label><input id="kd" data-tune="kd" type="number" step=".001" min="0" max="5"></div>
+        <p class="note" id="telemetry" hidden>Line position 3,500 · Left 80 · Right 80</p>
+      </div>
+      <div class="pane" tabindex="0" aria-label="Turn settings">
+        <h2>Turn settings</h2>
+        <div class="turn-tabs">
+          <button data-turn="left" aria-pressed="true">Left turn</button>
+          <button data-turn="right" aria-pressed="false">Right turn</button>
+        </div>
+        <div class="field"><label id="left-label" for="left-pwm">Left motor · reverse</label><input id="left-pwm" data-motor="left" type="number" min="0" max="255"></div>
+        <div class="field"><label id="right-label" for="right-pwm">Right motor · forward</label><input id="right-pwm" data-motor="right" type="number" min="0" max="255"></div>
+        <div class="field"><label for="delay">Initial delay (ms)</label><input id="delay" data-motor="delay" type="number" min="0" max="2000"></div>
+      </div>
+    </section>
+
+    <section class="work" id="program" role="tabpanel" aria-labelledby="program-tab" hidden>
+      <div class="pane" tabindex="0" aria-label="Step editor">
+        <h2>Step editor <small id="editing"></small></h2>
+        <p id="empty-step">Select or add a step to edit it.</p>
+        <div id="editor" hidden>
+          <div class="field"><label for="type">Step type</label><select id="type">
+            <option value="time">TrackTime</option>
+            <option value="both">TrackCross · Both sides</option>
+            <option value="center">TrackCrossC · Center</option>
+            <option value="left">TrackCrossL · Left</option>
+            <option value="right">TrackCrossR · Right</option>
+          </select></div>
+          <div class="field"><label for="step-speed">Speed (PWM)</label><input id="step-speed" type="number" min="0" max="255" step="1" required></div>
+          <div class="field"><label for="duration" id="duration-label">Duration (s)</label><input id="duration" type="number" min=".02" max="15" step=".01" required></div>
+          <div class="field" id="action-field"><label for="action">Crossing action</label><select id="action"><option>Pass</option><option>Turn left</option><option>Turn right</option><option>Stop</option></select></div>
+          <label class="note"><input id="override" type="checkbox"> Override Kp and Kd</label>
+          <div id="step-tune" hidden>
+            <div class="field"><label for="step-kp">Kp</label><input id="step-kp" type="number" min="0" max="2" step=".001" placeholder="Inherit"></div>
+            <div class="field"><label for="step-kd">Kd</label><input id="step-kd" type="number" min="0" max="5" step=".001" placeholder="Inherit"></div>
+          </div>
+          <div class="cluster"><button id="duplicate">Duplicate</button><button id="remove">Remove</button></div>
+        </div>
+      </div>
+      <div class="pane" id="route-pane" tabindex="0" aria-label="Route steps">
+        <h2>Route steps <small id="count"></small></h2>
+        <div id="route" class="list"></div>
+        <button id="add">Add step</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p id="status" role="status" aria-live="polite">Connected to Abtik8CH_0001.</p>
+      <div class="action-row">
+        <button id="load">Load from robot</button>
+        <button id="test-line">Test line</button>
+        <button id="test-other">Test left turn</button>
+        <button id="save" class="primary">Save calibration</button>
+        <button id="stop" class="primary" hidden>Stop</button>
+      </div>
+    </footer>
+  </div>
+  </div>
+
+  <dialog id="confirm" aria-labelledby="confirm-label">
+    <h2 id="confirm-label">Replace unsaved edits?</h2>
+    <p>Load the saved settings from Abtik into this screen.</p>
+    <form method="dialog" class="cluster">
+      <button value="cancel">Keep editing</button>
+      <button value="load" class="primary">Load from robot</button>
+    </form>
+  </dialog>
+</main>
+
+<script>
+const byId = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const copy = value => structuredClone(value);
+const stage = document.querySelector('.stage');
+const phone = document.querySelector('.phone');
+const labels = {time:'TrackTime',both:'TrackCross',center:'TrackCrossC',left:'TrackCrossL',right:'TrackCrossR'};
+const triggers = {both:'Both sides',center:'Center',left:'Left',right:'Right'};
+const saved = {
+  sensors: {white:[879,884,891,887,881,892,886,877],black:[179,185,190,181,178,194,186,183]},
+  tuning: {speed:80,kp:.01,kd:.02,left:{left:100,right:150,delay:100},right:{left:150,right:100,delay:100}},
+  program: [
+    {type:'time',speed:80,duration:.8,action:'Pass'},
+    {type:'left',speed:75,duration:2.5,action:'Turn right'},
+    {type:'time',speed:90,duration:1.5,action:'Pass'},
+    {type:'both',speed:70,duration:2.5,action:'Stop'},
+  ],
+};
+const draft = copy(saved);
+const dirty = new Set();
+let connected=true, wireless=true, section='sensors', turn='left', selected=0;
+let running='', step=-1, timer=null, sampling=null;
+
+function resize() {
+  const [width,height] = byId('size').value.split('x').map(Number);
+  phone.style.setProperty('--width',width+'px');
+  phone.style.setProperty('--height',height+'px');
+  phone.style.setProperty('--fit',Math.min(1,stage.clientWidth/width));
+}
+new ResizeObserver(resize).observe(stage);
+byId('size').addEventListener('change',resize);
+
+function say(message) { byId('status').textContent = message; }
+function ready() { return connected && wireless; }
+function validCalibration() {
+  const {white,black}=draft.sensors;
+  return white && black && white.every((value,index)=>value-black[index]>=40);
+}
+function validEdit() {
+  return all('#'+section+' input[type=number]').every(input=>input.disabled || input.reportValidity());
+}
+function modes() {
+  const active=Boolean(running || sampling);
+  const enabled=ready() && !active;
+  const link=byId('link-state');
+  link.textContent=ready()?'Connected · SW1 on':connected?'SW1 off':'Disconnected';
+  link.toggleAttribute('data-off',!ready());
+  byId('load').hidden=Boolean(running);
+  byId('save').hidden=Boolean(running);
+  byId('stop').hidden=!active;
+  byId('stop').textContent=sampling?'Cancel capture':'Stop';
+  byId('load').disabled=!enabled;
+  byId('save').disabled=!enabled ||
+      (section==='sensors' && !validCalibration()) ||
+      (section==='program' && (!draft.program.length || !saved.sensors.white));
+  byId('save').textContent={sensors:'Save calibration',tuning:'Save tuning',program:'Save to robot'}[section];
+  byId('test-line').hidden=section!=='tuning'||Boolean(running);
+  byId('test-other').hidden=section==='sensors'||Boolean(running);
+  byId('test-other').textContent=section==='program'?'Test route':'Test '+turn+' turn';
+  byId('test-line').disabled=!enabled || !validCalibration();
+  byId('test-other').disabled=!enabled || !validCalibration() ||
+      (section==='program' && !draft.program.length);
+  byId('telemetry').hidden=running!=='line';
+  all('[data-tab],[data-turn]').forEach(button=>button.disabled=active);
+  all('[data-capture]').forEach(button=>button.disabled=!enabled);
+  all('[data-tune],[data-motor]').forEach(input=>input.disabled=
+      !ready() || Boolean(sampling) ||
+      (Boolean(running) && running!=='line'));
+  byId('sw2').disabled=wireless||active||!saved.program.length||!saved.sensors.white;
+  byId('sw1').textContent=wireless?'Switch SW1 off':'Latch SW1 on';
+  byId('connection').textContent=connected?'Simulate disconnect':'Reconnect';
+}
+function showSensors() {
+  const {white,black}=draft.sensors;
+  byId('readings').replaceChildren(...Array.from({length:8},(_,index)=>{
+    const row=document.createElement('tr');
+    [index+1,white?.[index]??'—',black?.[index]??'—',
+      white&&black?white[index]-black[index]:'—'].forEach(value=>{
+        const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+      });
+    return row;
+  }));
+}
+function showTune() {
+  all('[data-tune]').forEach(input=>input.value=draft.tuning[input.dataset.tune]);
+  all('[data-motor]').forEach(input=>input.value=draft.tuning[turn][input.dataset.motor]);
+  all('[data-turn]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.turn===turn));
+  byId('left-label').textContent=turn==='left'?'Left motor · reverse':'Left motor · forward';
+  byId('right-label').textContent=turn==='left'?'Right motor · forward':'Right motor · reverse';
+}
+function showProgram() {
+  const route=draft.program;
+  byId('count').textContent='· '+route.length+'/8';
+  byId('route').replaceChildren(...route.map((command,index)=>{
+    const row=document.createElement('div');
+    row.className='step';
+    row.dataset.index=index;
+    row.toggleAttribute('data-selected',index===selected);
+    row.toggleAttribute('data-running',index===step);
+    const pick=document.createElement('button');
+    pick.className='step-pick';
+    pick.disabled=Boolean(running);
+    pick.setAttribute('aria-pressed',index===selected);
+    const label=document.createElement('span');
+    label.className='step-label';
+    label.textContent='Step '+(index+1);
+    const copy=document.createElement('span');
+    copy.className='step-copy';
+    const title=document.createElement('strong');
+    title.textContent=labels[command.type];
+    const detail=document.createElement('small');
+    detail.textContent=(command.type==='time'
+      ? Number(command.duration).toFixed(2)+' s'
+      : triggers[command.type]+' → '+command.action)+' · PWM '+command.speed;
+    copy.append(title,detail);
+    pick.append(label,copy);
+    pick.onclick=()=>{selected=index;showProgram();byId('type').focus({preventScroll:true});};
+    const handle=document.createElement('button');
+    handle.className='step-handle';
+    handle.disabled=Boolean(running)||route.length<2;
+    handle.setAttribute('aria-label','Drag Step '+(index+1)+' to reorder');
+    handle.title='Drag to reorder. Arrow keys also move this step.';
+    handle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg>';
+    handle.addEventListener('pointerdown',event=>startDrag(event,index,handle));
+    handle.addEventListener('keydown',event=>{
+      const offset=event.key==='ArrowUp'?-1:event.key==='ArrowDown'?1:0;
+      if (!offset) return;
+      event.preventDefault();
+      if (index+offset>=0&&index+offset<route.length) reorder(index,index+offset);
+    });
+    row.append(pick,handle);
+    return row;
+  }));
+  const command=route[selected];
+  const editable=Boolean(command)&&!running;
+  byId('editor').hidden=!command;
+  byId('editing').textContent=command?'· Step '+(selected+1):'';
+  byId('empty-step').hidden=Boolean(command);
+  byId('add').disabled=route.length>=8||Boolean(running);
+  if (!command) return;
+  byId('type').value=command.type;
+  byId('step-speed').value=command.speed;
+  byId('duration').value=command.duration;
+  byId('action').value=command.action;
+  byId('action-field').hidden=command.type==='time';
+  byId('duration-label').textContent=command.type==='time'?'Duration (s)':'Crossing timeout (s)';
+  byId('override').checked=Boolean(command.tune);
+  byId('step-tune').hidden=!command.tune;
+  for (const field of ['kp','kd']) byId('step-'+field).value=command.tune?.[field]??'';
+  all('#editor input,#editor select,#editor button').forEach(element=>element.disabled=!editable);
+  byId('duplicate').disabled=!editable||route.length>=8;
+}
+
+let drag=null;
+const routePane=byId('route-pane');
+const routeList=byId('route');
+function startDrag(event,index,handle) {
+  if (event.button!==0 || running || drag) return;
+  drag={id:event.pointerId,index,target:index,originY:event.clientY,y:event.clientY,moved:false,scrollFrame:0};
+  handle.setPointerCapture(event.pointerId);
+}
+function updateDrop() {
+  if (!drag?.moved) return;
+  const rows=[...routeList.children];
+  const where=rows.findIndex(row=>drag.y<=row.getBoundingClientRect().bottom);
+  drag.target=where<0?rows.length-1:where;
+  rows.forEach((row,index)=>{
+    row.toggleAttribute('data-dragging',index===drag.index);
+    if (index===drag.target && index!==drag.index)
+      row.dataset.drop=index<drag.index?'above':'below';
+    else delete row.dataset.drop;
+  });
+}
+function dragScroll() {
+  if (!drag?.moved) return;
+  const bounds=routePane.getBoundingClientRect();
+  if (drag.y<bounds.top+22) routePane.scrollTop-=5;
+  else if (drag.y>bounds.bottom-22) routePane.scrollTop+=5;
+  updateDrop();
+  drag.scrollFrame=requestAnimationFrame(dragScroll);
+}
+routeList.addEventListener('pointermove',event=>{
+  if (!drag || drag.id!==event.pointerId) return;
+  drag.y=event.clientY;
+  if (!drag.moved&&Math.abs(drag.y-drag.originY)>4) {
+    drag.moved=true;
+    dragScroll();
+  }
+  updateDrop();
+});
+function endDrag(event) {
+  if (!drag||drag.id!==event.pointerId) return;
+  const {index,target,moved,scrollFrame}=drag;
+  cancelAnimationFrame(scrollFrame);
+  drag=null;
+  if (event.type==='pointerup'&&moved&&target!==index) reorder(index,target);
+  else all('#route .step').forEach(row=>{delete row.dataset.dragging;delete row.dataset.drop;});
+}
+routeList.addEventListener('pointerup',endDrag);
+routeList.addEventListener('pointercancel',endDrag);
+routeList.addEventListener('lostpointercapture',endDrag);
+function reorder(from,to) {
+  const [command]=draft.program.splice(from,1);
+  draft.program.splice(to,0,command);
+  selected=to;
+  changed();
+  say('Step moved to position '+(to+1)+'.');
+  routeList.children[to]?.querySelector('.step-handle').focus({preventScroll:true});
+}
+function render() { showSensors();showTune();showProgram();modes(); }
+function stop(message='Stopped.') {
+  clearTimeout(timer);clearTimeout(sampling);
+  timer=null;sampling=null;running='';step=-1;
+  say(message);render();
+}
+function simulatedRun(kind,route) {
+  running=kind;
+  step=route ? 0 : -1;
+  say(route?'Running step 1 (simulated).':'Testing '+kind+' (simulated).');
+  render();
+  function advance() {
+    if (!route || route[step]?.action==='Stop' || step+1>=route.length) {
+      stop('Simulation complete.');
+      return;
+    }
+    step++;
+    say('Running step '+(step+1)+' (simulated).');
+    render();
+    timer=setTimeout(advance,950);
+  }
+  if (kind!=='line') timer=setTimeout(advance,950);
+}
+function load() {
+  draft[section]=copy(saved[section]);dirty.delete(section);
+  if (section==='program') selected=0;
+  say('Loaded from robot · '+{sensors:'calibration',tuning:'tuning',program:'route'}[section]+'.');
+  render();
+}
+all('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
+  section=button.dataset.tab;
+  all('[role=tabpanel]').forEach(panel=>panel.hidden=panel.id!==section);
+  all('[data-tab]').forEach(tab=>tab.setAttribute('aria-selected',tab===button));
+  modes();
+}));
+all('[data-capture]').forEach(button=>button.addEventListener('click',()=>{
+  const surface=button.dataset.capture;
+  say('Averaging '+surface+'… Hold Abtik still.');
+  sampling=setTimeout(()=>{
+    draft.sensors[surface]=saved.sensors[surface].map((value,index)=>value+(index%3)-1);
+    dirty.add('sensors');sampling=null;
+    say('Captured '+surface+' · 32 readings per sensor.');
+    render();
+  },400);
+  modes();
+}));
+all('[data-turn]').forEach(button=>button.onclick=()=>{turn=button.dataset.turn;showTune();modes();});
+all('[data-tune],[data-motor]').forEach(input=>input.addEventListener('change',()=>{
+  if (!input.checkValidity() || input.value==='') {showTune();return;}
+  if (input.dataset.tune) draft.tuning[input.dataset.tune]=Number(input.value);
+  else draft.tuning[turn][input.dataset.motor]=Number(input.value);
+  dirty.add('tuning');
+  if (running==='line') say('Live tuning applied (simulated).');
+}));
+byId('load').onclick=()=>{
+  if (!dirty.has(section)) { load(); return; }
+  const confirm = byId('confirm');
+  confirm.returnValue = '';
+  confirm.showModal();
+};
+byId('confirm').addEventListener('close',()=>{if (byId('confirm').returnValue==='load') load();});
+byId('save').onclick=()=>{
+  if (!validEdit()) return;
+  saved[section]=copy(draft[section]);dirty.delete(section);
+  if (section==='program') {saved.tuning=copy(draft.tuning);dirty.delete('tuning');}
+  say(section==='program'?'Saved. Switch SW1 off, then press SW2.':'Saved to robot (simulated).');
+  modes();
+};
+byId('test-line').onclick=()=>{if(validEdit())simulatedRun('line');};
+byId('test-other').onclick=()=>{
+  if (validEdit()) simulatedRun(section==='program'?'route':turn+' turn',section==='program'?draft.program:null);
+};
+byId('stop').onclick=()=>stop(sampling?'Capture canceled.':'Stopped.');
+byId('connection').onclick=()=>{
+  connected=!connected;
+  stop(connected?'Connected to Abtik8CH_0001.':'Simulated Bluetooth disconnected.');
+};
+byId('sw1').onclick=()=>{
+  wireless=!wireless;
+  stop(wireless?'SW1 on · wireless setup.':'SW1 off · press SW2 to run the saved route.');
+};
+byId('sw2').onclick=()=>simulatedRun('saved route',saved.program);
+function changed() { dirty.add('program');showProgram();modes(); }
+byId('add').onclick=()=>{
+  selected=draft.program.length;
+  draft.program.push({type:'time',speed:draft.tuning.speed,duration:1,action:'Pass'});
+  changed();
+};
+for (const id of ['type','step-speed','duration','action']) {
+  byId(id).addEventListener('change',()=>{
+    const input=byId(id);
+    if (input.checkValidity() && input.value!=='') {
+      const field=id==='step-speed'?'speed':id;
+      draft.program[selected][field]=input.type==='number'?Number(input.value):input.value;
+    }
+    changed();
+  });
+}
+byId('override').onchange=()=>{
+  if (byId('override').checked) draft.program[selected].tune={kp:null,kd:null};
+  else delete draft.program[selected].tune;
+  changed();
+};
+for (const field of ['kp','kd']) {
+  byId('step-'+field).addEventListener('change',event=>{
+    const input=event.currentTarget;
+    if(input.checkValidity())
+      draft.program[selected].tune[field]=input.value===''?null:Number(input.value);
+    changed();
+  });
+}
+byId('duplicate').onclick=()=>{
+  const item=copy(draft.program[selected]);selected++;
+  draft.program.splice(selected,0,item);changed();
+};
+byId('remove').onclick=()=>{
+  draft.program.splice(selected,1);
+  selected=Math.max(0,Math.min(selected,draft.program.length-1));changed();
+};
+resize();render();
+</script>
+</body>
+</html>

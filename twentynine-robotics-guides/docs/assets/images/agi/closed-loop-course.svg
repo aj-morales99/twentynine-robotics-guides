@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="184" viewBox="0 0 320 184" role="img" aria-labelledby="title description">
+  <title id="title">Closed Loop course</title>
+  <desc id="description">A solid loop shows the course direction. A single dashed beam crosses the course at the bottom. Both START and FINISH use that same beam. The first break starts the run, and a new break after the minimum lap time finishes it.</desc>
+  <rect width="320" height="184" fill="#faf7f7"/>
+  <path d="M68 38H252a38 38 0 0 1 0 76H68a38 38 0 0 1 0-76Z" fill="none" stroke="#26282d" stroke-width="4"/>
+  <path d="m154 30 15 8-15 8Z" fill="#26282d"/>
+  <path d="m166 106-15 8 15 8Z" fill="#26282d"/>
+  <path d="M160 94v40" fill="none" stroke="#a31e37" stroke-width="3.5" stroke-dasharray="4 4"/>
+  <path d="M156 91h8v6h-8Zm0 40h8v6h-8Z" fill="#a31e37"/>
+  <text x="160" y="81" text-anchor="middle" fill="#27242a" font-family="system-ui, sans-serif" font-size="17">One local beam</text>
+  <g text-anchor="middle" fill="#27242a" font-family="system-ui, sans-serif" font-size="16">
+    <text x="78" y="151" font-weight="700">START</text>
+    <text x="242" y="151" font-weight="700">FINISH</text>
+    <text x="78" y="171">First break</text>
+    <text x="242" y="171">Next valid break</text>
+  </g>
+</svg>
