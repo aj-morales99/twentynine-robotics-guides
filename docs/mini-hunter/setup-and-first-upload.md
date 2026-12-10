@@ -57,7 +57,7 @@ The FullVision board package and Mini Hunter firmware are different downloads. I
 
 The FullVision package already includes the SoftwareSerial timer arrangement required by this project. Select this package instead of following the old instruction to edit `SoftwareSerial.cpp` inside the official STM32 package.
 
-You may keep an official STM32 board package installed for other projects. Selecting a board in Arduino determines which package is used for the current sketch. See the [FullVision technical notes](https://github.com/aj-morales99/FullVision-STM32V1.5/blob/main/FULLVISION.md).
+You may keep an official STM32 board package installed for other projects. Selecting a board in Arduino determines which package is used for the current sketch. See the [FullVision technical notes](https://github.com/twentyninerobotics/FullVision-STM32V1.5/blob/main/FULLVISION.md).
 
 ## 2 Prepare your computer and files
 
@@ -96,7 +96,7 @@ Uploading replaces the program on the board. Having the original source files ma
 
 ### Download the correct installer
 
-1. Open the [FullVision v1.5.0 release](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/tag/v1.5.0).
+1. Open the [FullVision v1.5.0 release](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/tag/v1.5.0).
 
    <figure class="guide-figure step-figure">
      <img src="../assets/images/mini-hunter/setup/mh-setup-02a-release-overview.png" alt="FullVision STM32 V1.5.0 release page on GitHub" loading="lazy">
@@ -110,12 +110,12 @@ Uploading replaces the program on the board. Having the original source files ma
      <figcaption><strong>MH-SETUP-02B.</strong> Under <strong>Assets</strong>, choose <code>install-windows.bat</code>, not either Source code archive.</figcaption>
    </figure>
 
-3. Download **install-windows.bat**. A [direct installer download](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/download/v1.5.0/install-windows.bat) is also available.
+3. Download **install-windows.bat**. A [direct installer download](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/download/v1.5.0/install-windows.bat) is also available.
 4. Locate the downloaded file in your Downloads folder.
 
 The `.bat` ending means this file runs a sequence of Windows commands. The automatically generated **Source code** ZIP on GitHub is not the installer and is not your Mini Hunter sketch.
 
-Use the release linked here for this guide. If you choose a newer release from the [latest release page](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/latest), read its notes because versions, prompts, or steps may have changed.
+Use the release linked here for this guide. If you choose a newer release from the [latest release page](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/latest), read its notes because versions, prompts, or steps may have changed.
 
 ### Run the installer
 
@@ -239,7 +239,7 @@ Do not select an Arduino Uno, a different STM32 family, or the generic STM32F1 b
 | Debug symbols and core logs | None |
 | C runtime | Newlib Nano |
 
-Some options are fixed by the package and may not appear as separate menus. These defaults describe the V2.7 setup. For **MiniHunterV2.8_Advance**, choose **Tools → Optimize → Smallest (-Os) with LTO (advanced)** so calibration settings can be saved. See the [FullVision package notes](https://github.com/aj-morales99/FullVision-STM32V1.5/blob/main/FULLVISION.md) for the board options.
+Some options are fixed by the package and may not appear as separate menus. These defaults describe the V2.7 setup. For **MiniHunterV2.8_Advance**, choose **Tools → Optimize → Smallest (-Os) with LTO (advanced)** so calibration settings can be saved. See the [FullVision package notes](https://github.com/twentyninerobotics/FullVision-STM32V1.5/blob/main/FULLVISION.md) for the board options.
 
 ### Install the display libraries
 

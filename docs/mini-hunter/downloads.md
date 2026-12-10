@@ -12,9 +12,9 @@ Use this page with the [setup and first upload guide](setup-and-first-upload.htm
 
 | Download | When you need it |
 | --- | --- |
-| [FullVision v1.5.0 release](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/tag/v1.5.0) | The board-package release covered by this guide. |
-| [FullVision Windows installer](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/download/v1.5.0/install-windows.bat) | Recommended setup entry point. This is an executable batch script, not the robot sketch. |
-| [Latest FullVision release](https://github.com/aj-morales99/FullVision-STM32V1.5/releases/latest) | Check for updates and read their release notes before changing versions. |
+| [FullVision v1.5.0 release](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/tag/v1.5.0) | The board-package release covered by this guide. |
+| [FullVision Windows installer](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/download/v1.5.0/install-windows.bat) | Recommended setup entry point. This is an executable batch script, not the robot sketch. |
+| [Latest FullVision release](https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/latest) | Check for updates and read their release notes before changing versions. |
 | [Arduino IDE](https://www.arduino.cc/en/software) | Install Arduino IDE 2 if it is missing or the automatic prerequisite installation does not finish. |
 | [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) | Install the Windows 64-bit package for the serial upload tool. |
 | [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library) | Library information and source. Prefer installing through Arduino Library Manager. |
@@ -49,15 +49,15 @@ Use this alternative only if you are not using the automatic installer or are tr
 6. Select the FullVision board, then continue with the setup guide.
 
 ```text
-https://github.com/aj-morales99/FullVision-STM32V1.5/releases/download/v1.5.0/package_fullvision_index.json
+https://github.com/twentyninerobotics/FullVision-STM32V1.5/releases/download/v1.5.0/package_fullvision_index.json
 https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
 ```
 
-Both indexes are needed: the FullVision entry describes its package, and the STM32duino entry supplies supporting tool definitions. See the [maintainer's installation reference](https://github.com/aj-morales99/FullVision-STM32V1.5#manual-boards-manager-installation).
+Both indexes are needed: the FullVision entry describes its package, and the STM32duino entry supplies supporting tool definitions. See the [maintainer's installation reference](https://github.com/twentyninerobotics/FullVision-STM32V1.5#manual-boards-manager-installation).
 
 ## Further installation help
 
 - [Arduino IDE installation](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE)
 - [Arduino library installation](https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE)
 - [STM32CubeProgrammer installation](https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_How_To_Start/CubeProg_Installation.html)
-- [FullVision package source and technical documentation](https://github.com/aj-morales99/FullVision-STM32V1.5)
+- [FullVision package source and technical documentation](https://github.com/twentyninerobotics/FullVision-STM32V1.5)

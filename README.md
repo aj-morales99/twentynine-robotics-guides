@@ -14,7 +14,7 @@ Source for the public Twentynine Robotics documentation website. The site is wri
 The expected project URL for the current owner is:
 
 ```text
-https://aj-morales99.github.io/twentynine-robotics-guides/
+https://twentyninerobotics.github.io/twentynine-robotics-guides/
 ```
 
 If the account or repository name changes, update `url` and `baseurl` in `docs/_config.yml`.
