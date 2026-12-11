@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run Abtik line-tracing code on an uploaded track map.">
+  <title>Abtik Track Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="roboquest.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="reference-route.js" defer></script>
+  <script src="practice-logo.js" defer></script>
+  <script src="practice-maps.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><h1>Abtik Track Lab</h1><p>Write or load Abtik code, place the robot, and run it on your track.</p></div>
+    <div class="actions">
+      <input id="map-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp">
+      <label for="map-file" class="button upload">Upload track image</label>
+      <button id="demo" type="button">Load Roboquest example</button>
+    </div>
+  </header>
+  <div class="practice-tools actions" aria-label="Practice maps">
+    <label for="practice-map">Practice map</label>
+    <select id="practice-map">
+      <option value="basic">Basic Practice</option>
+      <option value="advanced">Advanced Practice</option>
+      <option value="oval">Basic oval</option>
+      <option value="bends">S-bends</option>
+    </select>
+    <button id="load-practice" type="button">Load practice map</button>
+    <button id="load-pid-code" type="button">Load PID sample code</button>
+    <button id="save-practice" type="button">Save map PNG</button>
+  </div>
+  <div class="event-tools actions" aria-label="Event project">
+    <input id="project-file" class="sr" type="file" accept=".json,application/json">
+    <label class="button" for="project-file">Open project</label>
+    <button id="save-project" type="button" disabled>Save project</button>
+    <p id="project-status" class="help" role="status">Save the map, start, settings, and code together.</p>
+  </div>
+  <section class="run-preflight panel" aria-labelledby="run-setup-title">
+    <div>
+      <div class="row">
+        <h2 id="run-setup-title">Robot setup</h2>
+        <output id="total-weight">Total weight · 255 g</output>
+      </div>
+      <div class="fields" id="run-setup-fields">
+        <label>Gearbox output RPM<input form="specs" name="rpm" type="number" min="50" max="15000" value="1100" required></label>
+        <label>Front weight (g)<input form="specs" name="front" type="number" min="1" max="2000" value="55" required></label>
+        <label>Rear weight (g)<input form="specs" name="rear" type="number" min="1" max="3000" value="200" required></label>
+        <label>Sensor to axle (mm)<input form="specs" name="offset" type="number" min="10" max="500" value="110" required aria-describedby="sensor-distance-help"></label>
+      </div>
+      <p id="sensor-distance-help" class="help">Measure from the drive-wheel centerline to the front sensor row.</p>
+    </div>
+    <figure class="robot-preview">
+      <canvas id="robot-preview" width="360" height="244" aria-label="Abtik top view showing the adjustable sensor bar ahead of the drive axle"></canvas>
+      <figcaption>Front sensor bar · drive axle</figcaption>
+    </figure>
+    <aside class="simulation-note" aria-labelledby="simulation-note-title">
+      <h2 id="simulation-note-title">Simulation estimates only</h2>
+      <p>Preset values are starting points. Speeds, lap times, and handling can differ from your real robot. Test your settings on the track.</p>
+    </aside>
+  </section>
+  <div class="layout">
+    <section class="map-pane panel" aria-labelledby="map-title">
+      <div class="panel-header">
+        <div><h2 id="map-title">Basic Practice</h2><p id="map-caption">2000 × 1250 mm</p></div>
+        <button id="zoom-view" type="button" aria-pressed="false">Follow robot</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="map" tabindex="0" aria-label="Track map. Choose Place front sensor bar, then click the track. With the keyboard, use arrows and Enter to place it."></canvas>
+      </div>
+      <div class="map-tools actions">
+        <button id="select-start" type="button" aria-pressed="false">Place front sensor bar</button>
+        <button id="suggest-start" type="button">Suggest start</button>
+        <label class="heading">Facing
+          <select id="heading"><option value="0">Right</option><option value="45">Down-right</option><option value="90">Down</option><option value="135">Down-left</option><option value="180">Left</option><option value="225">Up-left</option><option value="270">Up</option><option value="315">Up-right</option></select>
+        </label>
+      </div>
+      <div class="trail-key" aria-label="Replay path colors"><span>Drive axle</span><span>Front sensor bar</span></div>
+      <p id="map-status" class="status" role="status"></p>
+      <section class="replay" aria-label="Run simulation">
+        <div class="row">
+          <div class="actions"><button id="play" type="button" class="primary" disabled>Play run</button><button id="rewind" type="button" disabled>Rewind</button></div>
+          <output id="time">0.00 / 0.00 s</output>
+        </div>
+        <canvas id="speed-chart" width="760" height="78" aria-label="Speed ramp in meters per minute over the planned run"></canvas>
+        <label class="sr" for="timeline">Replay time</label><input id="timeline" type="range" min="0" max="0" step=".01" value="0" disabled>
+        <div class="telemetry"><span id="velocity">Ground speed · 0 m/min</span><span id="drive-pwm">PWM L/R · 0/0</span><span id="grip-state" hidden>Grip limit reached</span><span id="run-section">Ready</span><span id="sensor-line" aria-label="Sensors F0 through F7"></span></div>
+      </section>
+    </section>
+    <div class="control-column panel">
+    <div class="workspace-tabs" role="tablist" aria-label="Robot workspace">
+      <button id="program-tab" type="button" role="tab" aria-selected="true" aria-controls="program-panel">Program</button>
+      <button id="setup-tab" type="button" role="tab" aria-selected="false" aria-controls="setup-panel" tabindex="-1">Setup</button>
+      <button id="advanced-tab" type="button" role="tab" aria-selected="false" aria-controls="advanced-panel" tabindex="-1">Advanced</button>
+      <button id="guide-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-panel" tabindex="-1">Guide</button>
+    </div>
+    <section id="program-panel" class="program workspace-pane" role="tabpanel" aria-labelledby="program-tab" tabindex="0">
+      <div class="panel-header">
+        <div><h2 id="program-title">Program</h2><p>Edit the calls you use on the Arduino.</p></div>
+        <input id="code-file" class="sr" type="file" accept=".ino,.txt,.cpp,.h,text/plain">
+        <label class="button" for="code-file">Load code</label>
+      </div>
+      <div class="editor">
+        <div class="row"><label for="code" id="code-name">Program1.ino</label><div class="actions"><button id="new-route" type="button">New route</button><button id="restore-example" type="button">Load example</button></div></div>
+        <div class="code-editor">
+          <textarea id="code" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="editor-keys code-help code-status"></textarea>
+          <div id="code-active-row" aria-hidden="true" hidden></div>
+          <div class="line-gutter" aria-hidden="true"><div id="line-numbers"></div></div>
+        </div>
+        <p id="editor-keys" class="help">Tab indents. Shift+Tab outdents. Press Esc, then Tab to leave the editor.</p>
+        <p id="code-status" class="status" role="status"></p>
+        <div class="actions"><button id="compile" class="primary" type="button">Run code</button><button id="save-code" type="button">Save code</button></div>
+        <details id="builder">
+          <summary>Route code helper</summary>
+          <div class="builder-body">
+            <label class="builder-label">Step<select id="step-type">
+              <option value="time">Follow for a time</option>
+              <option value="cross">Follow to a junction</option>
+              <option value="arc">Drive a timed arc</option>
+            </select></label>
+            <form id="step-form">
+              <div id="step-fields" class="fields"></div>
+              <p id="step-help" class="help"></p>
+              <code id="step-preview"></code>
+              <button id="add-step" type="submit">Add to program</button>
+            </form>
+            <p id="step-status" class="help" role="status"></p>
+          </div>
+        </details>
+        <details id="event-guide">
+          <summary>Field tuning checklist</summary>
+          <ol>
+            <li>Set the printed map size and tape width. Match the wheel diameter and sensor-to-axle distance on your robot. Place the front sensor bar on the start mark and check Facing.</li>
+            <li>Check motor directions and black/white calibration on the real robot. Run a short section at a stable PWM and find kP and kD that work at that speed.</li>
+            <li>Build one section at a time. Use TrackTime for straights and curves. Use TrackCross at junctions where you need a specific action.</li>
+            <li>Replay a missed turn and look at the highlighted code line, PWM, and F0–F7. Try lower approach PWM or tune turn advance, one change at a time.</li>
+            <li>Time a measured straight on the real track. Enter the full-PWM speed in Advanced if you measured it. Retune arc timings on the robot before combining the sections.</li>
+          </ol>
+          <p class="help">Save code to copy the Setup calls and Program1 into your Abtik sketch. Save project to bring the map and both tabs back later.</p>
+          <button id="reference-route" type="button">Load 11.912 s Roboquest trial</button>
+        </details>
+        <details id="code-help">
+          <summary>Supported Abtik code</summary>
+          <p class="help">Load Program1.ino or paste its body. Use one call per line. See Guide for the supported route and setup calls. The browser interprets those calls using simulated sensors and motors.</p>
+        </details>
+      </div>
+    </section>
+    <section id="setup-panel" class="workspace-pane" role="tabpanel" aria-labelledby="setup-tab" tabindex="0" hidden>
+      <div class="panel-header"><div><h2>Setup</h2><p>Configure the robot before Program1 starts.</p></div></div>
+      <div class="editor">
+        <label class="sr" for="setup-code">Arduino setup code</label>
+        <textarea id="setup-code" class="setup-code" wrap="off" spellcheck="false" aria-describedby="setup-export"></textarea>
+        <p id="setup-export" class="help">For an existing Abtik sketch, copy these settings into its <code>setup()</code> before <code>Program1()</code>. Keep its <code>RobotSetup()</code> and button code.</p>
+        <p id="setup-status" class="status" role="status"></p>
+        <form id="setup-helper">
+          <label class="builder-label">Add or update setting
+            <select id="setup-step-type">
+              <option value="turnLeft">Left turn · TurnSpeedLeft</option>
+              <option value="turnRight">Right turn · TurnSpeedRight</option>
+              <option value="advance">Turn advance · SetTurnAdvance</option>
+              <option value="gap">Gap recovery · SetGapRecovery</option>
+            </select>
+          </label>
+          <div id="setup-step-fields" class="fields"></div>
+          <p id="setup-step-help" class="help"></p>
+          <code id="setup-step-preview" class="step-preview"></code>
+          <button type="submit">Update setup code</button>
+        </form>
+      </div>
+    </section>
+    <section id="advanced-panel" class="settings workspace-pane" role="tabpanel" aria-labelledby="advanced-tab" tabindex="0" hidden>
+        <div class="panel-header"><div><h2>Abtik 8CH reference</h2><p>Adjust these for a different robot or printed track.</p></div><button id="reset" type="button">Reset specs</button></div>
+      <form id="specs">
+        <fieldset><legend>Map scale</legend><div class="fields">
+          <label>Width (mm)<input name="width" type="number" min="100" max="50000" step=".1" value="2438.4" required></label>
+          <label>Height (mm)<input name="height" type="number" min="100" max="50000" step=".1" value="1524" required></label>
+          <label>Tape width (mm)<input name="tape" type="number" min="4" max="200" value="30" required></label>
+
+        </div><p class="help">Use the dimensions of your printed track.</p></fieldset>
+        <fieldset><legend>Robot</legend><div class="fields">
+          <label>Wheel Ø (mm)<input name="wheel" type="number" min="10" max="200" value="34" required></label>
+          <label>Body length (mm)<input name="length" type="number" min="40" max="1000" value="150" required></label>
+          <label>Body width (mm)<input name="bodyWidth" type="number" min="40" max="1000" value="190" required></label>
+          <label>Sensor pitch (mm)<input name="pitch" type="number" min="3" max="60" value="13" required></label>
+        </div><p class="help">Battery · 580 mAh 2S LiHV. Tires · 34 × 40 mm silicone.</p></fieldset>
+        <fieldset><legend>Motor and controller model</legend><div class="fields">
+          <label>Chassis model<select name="physics"><option value="traction">Traction-limited</option><option value="ideal">Ideal grip (comparison)</option></select></label>
+          <label>Estimated tire grip (μ)<input name="grip" type="number" min=".1" max="1.8" step=".01" value="1.00" required></label>
+          <label>Loaded speed factor<input name="load" type="number" min=".1" max="1" step=".01" value=".75" required></label>
+          <label>Measured full-PWM speed (m/min)<input name="measuredSpeed" type="number" min="1" max="1000" step=".1" placeholder="Optional"></label>
+          <label>Drive response (ms)<input name="lag" type="number" min="1" max="350" value="60" required></label>
+          <label>Brake response (ms)<input name="brake" type="number" min="1" max="350" value="35" required></label>
+          <label>Sensor scan (ms)<input name="scan" type="number" min="1" max="20" value="2" required></label>
+          <label>Wheel centers (mm)<input name="track" type="number" min="25" max="1000" value="150" required></label>
+          <label>Turn capture<select name="capture"><option value="stock">V1.0 center check</option><option value="progressive">Simulator trial · progressive</option></select></label>
+          <label>Line loss<select name="recovery"><option value="stock">V1.0 last-side steering</option><option value="eeprom">EEPROM · centered gap, 180 ms</option><option value="bounded">Simulator trial · bounded</option></select></label>
+        </div><p class="help">Trial recovery and turn capture are saved with the Track Lab project. They do not change the firmware or the exported Arduino code.</p>
+        <p class="help">For wheel RPM measured during a run, use a loaded speed factor of 1. A measured ground speed overrides both inputs. The sketch’s <code>SetGapRecovery()</code> overrides the Line loss setting.</p>
+        <button type="button" id="motor-050">Use 050 / 16GA · 960 measured RPM</button>
+        <p class="help" id="motor-summary"></p><p class="help">The grip preset estimates Abtik’s silicone tires on matte tarpaulin. Traction-limited mode models tire slip and chassis inertia using the entered weight split.</p></fieldset>
+        <button type="submit" class="primary apply">Apply settings</button>
+      </form>
+    </section>
+    <section id="guide-panel" class="workspace-pane guide-panel" role="tabpanel" aria-labelledby="guide-tab" tabindex="0" hidden>
+      <div class="panel-header">
+        <div><h2>Abtik field guide</h2><p>Follow the workshop sequence from motor check to route planning.</p></div>
+        <a class="button" id="handbook-download" href="Abtik-Line-Tracing-Handbook.pdf" download="Abtik-Line-Tracing-Handbook.pdf">Download handbook (PDF)</a>
+      </div>
+      <div class="editor">
+        <details open><summary>1. Check motors and calibrate the sensor bar</summary>
+          <p>On the robot, lift the wheels and try <code>Motor(80, 80)</code>. Both wheels should drive forward. On the EEPROM sketch, turn SW1 on, tap SW2, and sweep the bar over black and white. Three LED blinks confirm the calibration was saved.</p>
+          <p>On the original workshop V1.0 sketch, <code>CaliberateRobotSensor()</code> prints the ranges to enter manually. Use <code>SerialCalibrate()</code> to check the sensor readings before driving.</p>
+        </details>
+        <details open><summary>2. Tune PID on the practice maps</summary>
+          <p>Start on <strong>Basic Practice</strong> at a low PWM. Increase <strong>kP</strong> if the robot steers back too slowly. Add <strong>kD</strong> if it swings back and forth. If it starts twitching after a kD change, reduce kD. Change one value at a time and replay from the same start.</p>
+          <p>Try each section of Basic Practice separately. Once the robot can handle the bends and square corners, use <strong>Advanced Practice</strong> to plan box turns, junctions, and gaps. Keep the fastest reliable setting as your base speed and recheck the gains on the real track.</p>
+          <pre><code>TrackTime(95, 0.04, 0.65, 2800);
+Stop();</code></pre>
+          <p>The sample code covers an opening segment. For continuous hardware tuning, call <code>PID(speed, kP, kD)</code> in the firmware's <code>loop()</code>. Print at the map's stated dimensions to keep the tape 30 mm wide.</p>
+        </details>
+        <details><summary>3. Build Program1</summary>
+          <dl>
+            <dt><code>TrackTime(PWM, kP, kD, ms)</code></dt><dd>Follow the tape for a set time. A fifth argument enables a lower corner PWM for that segment.</dd>
+            <dt><code>TrackCrossL/R</code>, <code>TrackCrossC</code>, <code>TrackCross</code></dt><dd>Use the left edge (F0), right edge (F7), paired center trigger (F2/F5 by default), or wide crossing trigger. The action is <code>'l'</code> for left, <code>'r'</code> for right, <code>'p'</code> to pass or <code>'s'</code> to stop. <code>TrackCrossC</code> with <code>'s'</code> uses F3/F4 to finish.</dd>
+            <dt><code>Motor(left, right)</code> and <code>delay(ms)</code></dt><dd>Drive a timed arc, then return to sensor-guided tracking. End the route with <code>Stop()</code>.</dd>
+          </dl>
+        </details>
+        <details><summary>4. Adjust the turn settings in Setup</summary>
+          <dl>
+            <dt><code>SetTurnAdvance(ms[, pwm])</code></dt><dd>Roll forward before a programmed pivot so the axle gets closer to the junction. A single argument uses half the approach PWM. Use <code>SetTurnAdvance(0)</code> to skip the roll.</dd>
+            <dt><code>TurnSpeedLeft/Right(leftPWM, rightPWM, guardMs)</code></dt><dd>Set each pivot's wheel strength and early detection guard. Adjust the direction that drifts. If the bar reads a nearby branch during a turn, try moving it closer to the axle.</dd>
+            <dt><code>SetGapRecovery(ms[, pwm])</code></dt><dd>Near F3/F4, the EEPROM sketch carries straight through a short gap. After an off-center loss, it steers toward the last side. Use one argument for the active tracking PWM, or add a second to set a fixed gap PWM. Use <code>0</code> ms for original V1.0 last-side steering.</dd>
+            <dt><code>SetTrackCrossCenterSensors(2, 5)</code></dt><dd>Select the trigger pair for <code>TrackCrossC</code>. The turn still reacquires the tape at the center.</dd>
+            <dt><code>SetTurnBrake(ms)</code> and <code>TrackLineColor(0)</code></dt><dd>Add an optional brake hold before the pivot and choose black tape. Use <code>1</code> for white tape.</dd>
+          </dl>
+        </details>
+        <p class="help">Adapted from the Abtik Line Tracing Handbook and GearTech’s Liksi Winning Programming method.</p>
+      </div>
+    </section>
+    </div>
+    <section class="route panel" aria-labelledby="route-title">
+      <div class="panel-header"><div><h2 id="route-title">Run log</h2><p>Jump to a sensor trigger, pivot, or stop.</p></div></div>
+      <ol id="events"></ol>
+      <p id="log-empty" class="help">Run a program to see its events here.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
