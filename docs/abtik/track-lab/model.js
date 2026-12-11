@@ -194,6 +194,7 @@ function simulate(config, commands, pixel) {
   const y = config.start.y - Math.sin(angle) * config.offset;
   const robot = { x, y, angle, left:0, right:0, vx:0, vy:0, yaw:0, groundSpeed:0, gripLimited:false };
   const chassis=config.physics==='traction' ? chassisModel(config) : null;
+  const eepromMotorOrder = config.motorOrder === 'eeprom';
   const speedPerPwm = fullPwmSpeed(config) / 255;
   const settings = {advance:config.advance, roll:config.roll, left:[config.pivot,config.pivot,GUARD_MS], right:[config.pivot,config.pivot,GUARD_MS], pair:[2,5], brake:0, lineColor:0};
   const events = [], frames = [];
@@ -295,7 +296,10 @@ function simulate(config, commands, pixel) {
       else if (name === 'TurnSpeedRight') { settings.right = args; next(); }
       else if (name === 'SetTrackCrossCenterSensors') { settings.pair = args; next(); }
       else if (name === 'Stop') { pwm = [0,0]; mark('Stop command',time); next(); }
-      else if (name === 'Motor') { pwm = args; next(); }
+      else if (name === 'Motor') {
+        pwm = eepromMotorOrder ? [args[1], args[0]] : args;
+        next();
+      }
       else if (name === 'TurnLeft' || name === 'TurnRight') startPivot(time);
       else {
         edgeClear = false;
@@ -328,6 +332,8 @@ function simulate(config, commands, pixel) {
     const centerSees = sees[3] || sees[4];
     const bothMiddle = sees[3] && sees[4];
     const wide = sees[0] && sees[7];
+    if (phase === 'Approach' && step?.name === 'TrackCrossL' && !sees[0]) edgeClear = true;
+    if (phase === 'Approach' && step?.name === 'TrackCrossR' && !sees[7]) edgeClear = true;
     let position;
     if (onLine) {
       const weights = strengths.map(value => value > 30 ? value : 0);
@@ -368,7 +374,6 @@ function simulate(config, commands, pixel) {
         const edge = name === 'TrackCrossL' ? 0 : 7;
         const pair = name === 'TrackCrossC' ? settings.pair : [1,6];
         const pairDetection = name === 'TrackCrossC' || name === 'TrackCross';
-        if (!sees[edge]) edgeClear = true;
         if (pairDetection ? pair.every(i => sees[i]) : edgeClear && sees[edge]) {
           const label = pairDetection ? 'F' + pair[0] + ' + F' + pair[1] + ' trigger' : 'F' + edge + ' trigger';
           mark(label,time);
@@ -403,7 +408,9 @@ function simulate(config, commands, pixel) {
     if (step && phase === 'Pre-pivot brake' && time-phaseAt >= settings.brake) startPivot(time);
     if (step && phase === 'Pivot') {
       const left = step.args[3] === 'l' || step.name === 'TurnLeft';
-      const [leftPwm,rightPwm,guard] = left ? settings.left : settings.right;
+      const [firstPwm,secondPwm,guard] = left ? settings.left : settings.right;
+      const leftPwm = eepromMotorOrder ? secondPwm : firstPwm;
+      const rightPwm = eepromMotorOrder ? firstPwm : secondPwm;
       if (!centerSees) middleWasClear = true;
       if (!centerSees || offset > 750) departed = true;
       const ready = middleWasClear || time-phaseAt >= guard;
