@@ -44,10 +44,10 @@ permalink: /
   <a class="product-card product-card--abtik" href="abtik/">
     <span class="product-card__media"><img src="assets/images/abtik/abtik-product-logo.webp" width="864" height="1536" alt="Abtik eight-channel line tracing kit"></span>
     <span class="product-card__content">
-      <span class="availability planned">Coming soon</span>
+      <span class="availability available">Track Lab ready</span>
       <strong>Abtik: Line Tracing Kit with Nano-MCB10A</strong>
       <span>An eight-sensor line tracer with a lightweight ABS chassis, wide silicone wheels, and a drivetrain built for quick turns.</span>
-      <span class="product-action">View guide status <span aria-hidden="true">→</span></span>
+      <span class="product-action">Open Abtik guide <span aria-hidden="true">→</span></span>
     </span>
   </a>
   <a class="product-card product-card--planned" href="blt-n20/">
