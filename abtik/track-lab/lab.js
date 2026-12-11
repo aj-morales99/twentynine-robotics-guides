@@ -150,7 +150,7 @@ byId('run-setup-fields').addEventListener('input',event=>{
   if(run)invalidate('Robot settings changed. Run code again.');
 });
 function loadSettings() {
-  settings=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,['capture','recovery','physics'].includes(key)?value:Number(value)]));
+  settings=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,['capture','recovery','physics','motorOrder'].includes(key)?value:Number(value)]));
   updateTotalWeight();
   drawSensorPreview();
   trackWidth=settings.width;
@@ -587,6 +587,7 @@ byId('motor-050').onclick=()=>{
   form.elements.load.value='1';
   form.elements.measuredSpeed.value='';
   form.elements.recovery.value='eeprom';
+  form.elements.motorOrder.value='eeprom';
   if(image && form.checkValidity()){
     prepareImage();
     invalidate('050 / 16GA profile applied. Run code again.');
@@ -605,14 +606,16 @@ function readProject(data) {
     !validPosition || !validText(data.code,1_000_000) || !validText(data.codeName,255) || !validText(data.mapName,255) ||
     ![...byId('heading').options].some(option=>option.value===data.heading)) throw Error('Choose a valid Track Lab project file.');
   if(data.practiceKey!==undefined && !Object.hasOwn(practiceMaps,data.practiceKey))throw Error('Unknown practice map in this project.');
+  // Version 1 projects created before this setting used the legacy motor order.
+  const specs = {motorOrder:'legacy', ...data.specs};
   for(const key of Object.keys(defaults)) {
-    const field=form.elements.namedItem(key).cloneNode(true), value=data.specs?.[key];
+    const field=form.elements.namedItem(key).cloneNode(true), value=specs[key];
     field.removeAttribute('form');
     if(typeof value!=='string')throw Error('This project is missing its robot settings.');
     field.value=value;
     if(field.value!==value || !field.checkValidity() || (field.tagName==='SELECT' && !value))throw Error('Invalid project setting: '+key+'.');
   }
-  return data;
+  return {...data, specs};
 }
 byId('save-project').onclick=()=>{
   if(!validateSettings())return;
@@ -638,7 +641,7 @@ byId('project-file').onchange=async event=>{
   } catch(error){if(id===loadId)projectStatus.textContent=error instanceof SyntaxError?'This file is not a Track Lab project.':error.message;}
 };
 byId('reference-route').onclick=()=>loadImage(roboquestMap,'Roboquest 2026',true,{
-  specs:{...defaults,recovery:'bounded'},heading:'0',start:{u:745/2438.4,v:262/1524},
+  specs:{...defaults,recovery:'bounded',motorOrder:'legacy'},heading:'0',start:{u:745/2438.4,v:262/1524},
   code:roboquestReferenceRoute,codeName:'Roboquest-sub-12.txt'
 });
 const brandMark=new Image();
@@ -674,7 +677,7 @@ const stepForm=byId('step-form'), stepType=byId('step-type');
 const tuning=[['pwm','Approach PWM',100,0,255],['kp','kP',.05,0,10,'any'],['kd','kD',.95,0,10,'any']];
 function turnSetting(name, [left, right, guard]) {
   return {
-    fields:[['left','Left wheel PWM',left,0,255],['right','Right wheel PWM',right,0,255],['ms','Early guard (ms)',guard,0,32767]],
+    fields:[['left','First PWM argument',left,0,255],['right','Second PWM argument',right,0,255],['ms','Early guard (ms)',guard,0,32767]],
     help:'The guard gives the bar time to clear the incoming tape. A confirmed exit can finish the pivot early.',
     code:f=>name+'('+[f.left,f.right,f.ms].join(', ')+');'
   };
@@ -686,7 +689,7 @@ const stepOptions={
     ['action','After detection',{p:'Pass through',l:'Turn left',r:'Turn right',s:'Stop'}],...tuning],
     help:'The trigger finds the junction. The action tells the robot where to go. A failed detection or turn ends the route.',
     code:f=>"if (!TrackCross"+f.trigger+'('+[f.pwm,f.kp,f.kd,"'"+f.action+"'"].join(', ')+')) return;'},
-  arc:{fields:[['left','Left motor PWM',60,-255,255],['right','Right motor PWM',120,-255,255],['ms','Duration (ms)',150,1,65535]],
+  arc:{fields:[['left','First Motor PWM',60,-255,255],['right','Second Motor PWM',120,-255,255],['ms','Duration (ms)',150,1,65535]],
     help:'Both motors follow these PWM values for the set time. A timed arc ignores the sensors until your next tracking command. Test it at low speed on the robot.',
     code:f=>'Motor('+f.left+', '+f.right+');\ndelay('+f.ms+');'},
   advance:{fields:[['ms','Advance time (ms)',defaultTurnAdvance,0,65535],['pwm','Advance PWM (optional)','',0,255]],

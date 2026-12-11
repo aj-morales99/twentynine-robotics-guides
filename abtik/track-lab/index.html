@@ -7,11 +7,11 @@
   <title>Abtik Track Lab</title>
   <link rel="stylesheet" href="lab.css">
   <script src="roboquest.js" defer></script>
-  <script src="model.js" defer></script>
+  <script src="model.js?v=eeprom-wheel-order" defer></script>
   <script src="reference-route.js" defer></script>
   <script src="practice-logo.js" defer></script>
   <script src="practice-maps.js" defer></script>
-  <script src="lab.js" defer></script>
+  <script src="lab.js?v=eeprom-wheel-order" defer></script>
 </head>
 <body>
 <main>
@@ -190,6 +190,7 @@
         </div><p class="help">Battery · 580 mAh 2S LiHV. Tires · 34 × 40 mm silicone.</p></fieldset>
         <fieldset><legend>Motor and controller model</legend><div class="fields">
           <label>Chassis model<select name="physics"><option value="traction">Traction-limited</option><option value="ideal">Ideal grip (comparison)</option></select></label>
+          <label>Motor command order<select name="motorOrder"><option value="eeprom">Abtik EEPROM</option><option value="legacy">Legacy Track Lab</option></select></label>
           <label>Estimated tire grip (μ)<input name="grip" type="number" min=".1" max="1.8" step=".01" value="1.00" required></label>
           <label>Loaded speed factor<input name="load" type="number" min=".1" max="1" step=".01" value=".75" required></label>
           <label>Measured full-PWM speed (m/min)<input name="measuredSpeed" type="number" min="1" max="1000" step=".1" placeholder="Optional"></label>
@@ -201,6 +202,7 @@
           <label>Line loss<select name="recovery"><option value="stock">V1.0 last-side steering</option><option value="eeprom">EEPROM · centered gap, 180 ms</option><option value="bounded">Simulator trial · bounded</option></select></label>
         </div><p class="help">Trial recovery and turn capture are saved with the Track Lab project. They do not change the firmware or the exported Arduino code.</p>
         <p class="help">For wheel RPM measured during a run, use a loaded speed factor of 1. A measured ground speed overrides both inputs. The sketch’s <code>SetGapRecovery()</code> overrides the Line loss setting.</p>
+        <p class="help">Use Abtik EEPROM to match the motor argument order on that build. Legacy Track Lab preserves the wheel order of older saved projects.</p>
         <button type="button" id="motor-050">Use 050 / 16GA · 960 measured RPM</button>
         <p class="help" id="motor-summary"></p><p class="help">The grip preset estimates Abtik’s silicone tires on matte tarpaulin. Traction-limited mode models tire slip and chassis inertia using the entered weight split.</p></fieldset>
         <button type="submit" class="primary apply">Apply settings</button>
@@ -233,7 +235,7 @@ Stop();</code></pre>
         <details><summary>4. Adjust the turn settings in Setup</summary>
           <dl>
             <dt><code>SetTurnAdvance(ms[, pwm])</code></dt><dd>Roll forward before a programmed pivot so the axle gets closer to the junction. A single argument uses half the approach PWM. Use <code>SetTurnAdvance(0)</code> to skip the roll.</dd>
-            <dt><code>TurnSpeedLeft/Right(leftPWM, rightPWM, guardMs)</code></dt><dd>Set each pivot's wheel strength and early detection guard. Adjust the direction that drifts. If the bar reads a nearby branch during a turn, try moving it closer to the axle.</dd>
+            <dt><code>TurnSpeedLeft/Right(firstPWM, secondPWM, guardMs)</code></dt><dd>Set each pivot's wheel power and early detection guard. In Abtik EEPROM motor order, the first PWM goes to the physical right wheel and the second to the left wheel. If the bar reads a nearby branch during a turn, try moving it closer to the axle.</dd>
             <dt><code>SetGapRecovery(ms[, pwm])</code></dt><dd>Near F3/F4, the EEPROM sketch carries straight through a short gap. After an off-center loss, it steers toward the last side. Use one argument for the active tracking PWM, or add a second to set a fixed gap PWM. Use <code>0</code> ms for original V1.0 last-side steering.</dd>
             <dt><code>SetTrackCrossCenterSensors(2, 5)</code></dt><dd>Select the trigger pair for <code>TrackCrossC</code>. The turn still reacquires the tape at the center.</dd>
             <dt><code>SetTurnBrake(ms)</code> and <code>TrackLineColor(0)</code></dt><dd>Add an optional brake hold before the pivot and choose black tape. Use <code>1</code> for white tape.</dd>
