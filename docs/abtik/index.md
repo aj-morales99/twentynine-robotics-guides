@@ -28,6 +28,15 @@ The Abtik field handbook is available in the **Guide** tab of Track Lab.
 
 ## Credits
 
+<div class="abtik-credit-logos">
+  <span class="abtik-credit-logo abtik-credit-logo--twentynine">
+    <img src="{{ '/assets/images/twentynine-robotics-logo.svg' | relative_url }}" alt="Twentynine Robotics" width="120" height="120" loading="lazy">
+  </span>
+  <a class="abtik-credit-logo" href="https://www.facebook.com/geartechrobots">
+    <img src="{{ '/assets/images/abtik/geartech-robots-trading.png' | relative_url }}" alt="GearTech Robots Trading on Facebook" width="152" height="152" loading="lazy">
+  </a>
+</div>
+
 The original line-tracing code is courtesy of [GearTech Robots Trading](https://www.facebook.com/geartechrobots). Their Liksi Winning Programming method provided the foundation for Abtik's line-tracing firmware. Twentynine Robotics adapted that code for Abtik's eight-channel layout, added saved sensor calibration and short-gap recovery, and built the Track Lab simulator. Abtik follows the track using GearTech's **SINAG** line sensors.
 
 ## Abtik Track Lab

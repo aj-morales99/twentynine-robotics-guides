@@ -136,6 +136,12 @@ pre { overflow-x: auto; background: var(--code); color: #f8fafc; padding: 1rem 1
 pre code { background: transparent; color: inherit; padding: 0; border: 0; }
 .guide-figure { margin: 0; overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 12px; }
 .guide-figure img { width: 100%; height: auto; display: block; background: #090d14; }
+.abtik-credit-logos { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.abtik-credit-logo { display: grid; place-items: center; width: 152px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #101010; }
+.abtik-credit-logo--twentynine { background: #f7f9fc; }
+.abtik-credit-logo img { display: block; max-width: 100%; height: auto; }
+a.abtik-credit-logo:hover { border-color: var(--brand); }
+
 .guide-figure--compact { max-width: 620px; }
 .guide-figure figcaption { padding: 0.8rem 0.95rem; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
 .guide-figure figcaption strong { color: var(--ink); }
